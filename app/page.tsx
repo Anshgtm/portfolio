@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react';
 import { contactEmail, projects, siteName } from '../lib/site';
 import { ContactForm } from './contact-form';
 import { CopyEmail } from './copy-email';
@@ -140,6 +140,9 @@ export default function Home() {
           </footer>
         </section>
       </main>
+      <a className="back-to-top" href="#top" aria-label="Back to top" hidden>
+        <ArrowUp size={22} aria-hidden="true" />
+      </a>
     </>
   );
 }

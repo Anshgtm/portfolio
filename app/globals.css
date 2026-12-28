@@ -30,6 +30,32 @@
   background: var(--red); will-change: transform;
 }
 .menu-open .flying-pixel { visibility: hidden; }
+.back-to-top {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff38;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 2px 8px #0003;
+}
+.back-to-top::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: conic-gradient(white var(--scroll-progress, 0%), #ffffff28 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 2.5px));
+  pointer-events: none;
+}
+.back-to-top[hidden], .menu-open .back-to-top { display: none; }
+.back-to-top:hover, .back-to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .reveal { opacity: 1; transform: none; transition: none; }
 .project-image img { height: auto; }
 .work, .services, .intro, .contact { scroll-margin-top: 16px; }

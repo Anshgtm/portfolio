@@ -107,6 +107,28 @@ export function PortfolioMotion() {
   useEffect(() => animatePixel(), []);
 
   useEffect(() => {
+    const link = document.querySelector<HTMLElement>('.back-to-top');
+    if (!link) return;
+
+    const updateProgress = () => {
+      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+      const distance = scrollHeight - clientHeight;
+      const progress = distance > 0 ? gsap.utils.clamp(0, 1, scrollTop / distance) : 0;
+      link.hidden = scrollTop < 320;
+      link.style.setProperty('--scroll-progress', `${progress * 100}%`);
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    const resizeObserver = new ResizeObserver(updateProgress);
+    resizeObserver.observe(document.body);
+    resizeObserver.observe(document.documentElement);
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      resizeObserver.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
 
@@ -116,6 +138,31 @@ export function PortfolioMotion() {
       // Keep native touch scrolling and smooth wheel input on desktop.
       const lenis = new Lenis({ autoRaf: true, anchors: true });
       lenis.on('scroll', ScrollTrigger.update);
+
+      const finishContactScroll = (event: MouseEvent) => {
+        const link = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+        if (link?.getAttribute('href') !== '#contact' || event.defaultPrevented ||
+            event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        if (location.hash !== '#contact') history.pushState(null, '', '#contact');
+        const tailStart = .65;
+        const tailDuration = .35;
+        const duration = tailStart + tailDuration;
+        const decay = 6;
+        lenis.scrollTo('#contact', {
+          duration,
+          easing: (progress) => {
+            const elapsed = progress * duration;
+            const remaining = Math.exp(-decay * elapsed);
+            if (elapsed <= tailStart) return 1 - remaining;
+            // Ease the last few pixels to zero while matching the incoming scroll speed.
+            const t = (elapsed - tailStart) / tailDuration;
+            return 1 - Math.exp(-decay * tailStart) * (1 - t) ** 2 * (1 + (2 - decay * tailDuration) * t);
+          },
+        });
+      };
+      window.addEventListener('click', finishContactScroll);
 
       const spread = context.conditions.mobile ? 0.62 : 1;
       gsap.timeline({
@@ -154,6 +201,7 @@ export function PortfolioMotion() {
       });
 
       return () => {
+        window.removeEventListener('click', finishContactScroll);
         lenis.destroy();
       };
     });
