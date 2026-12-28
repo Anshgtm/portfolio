@@ -39,7 +39,11 @@ export function PortfolioMotion() {
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
       })
-        .to('.hero', { '--hero-y': '90px', '--hero-scale': 0.88, '--side-y': '-65px' });
+        .fromTo('.hero', {
+          '--hero-y': '0px', '--hero-scale': 1, '--side-y': '0px',
+        }, {
+          '--hero-y': '90px', '--hero-scale': 0.88, '--side-y': '-65px',
+        });
 
       gsap.utils.toArray<HTMLElement>('.reveal').forEach((element) => {
         if (element.getBoundingClientRect().top < window.innerHeight) return;
