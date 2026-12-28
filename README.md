@@ -1,4 +1,4 @@
-# Fieldwork Studio Portfolio
+# WiseStudio Portfolio
 
 The Next.js edition of a two-person freelance web studio’s portfolio. The home page includes the scroll-driven 3D project showcase, floating hero previews, compact project index, and SEO and GEO services.
 

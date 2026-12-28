@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { projects } from '../lib/site';
+import { contactEmail, projects, siteName } from '../lib/site';
 import { ContactForm } from './contact-form';
 import { Navigation } from './navigation';
 import { PortfolioMotion } from './portfolio-motion';
@@ -108,14 +108,18 @@ export default function Home() {
           <div className="contact-grid">
             <div>
               <h2>LET’S MAKE<br />SOMETHING<br />GOOD<span>.</span></h2>
-              <a className="contact-cta" href="mailto:hello@example.com">EMAIL THE STUDIO <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <a className="contact-cta" href={`mailto:${contactEmail}`}>EMAIL THE STUDIO <ArrowUpRight size={16} aria-hidden="true" /></a>
             </div>
-            <ContactForm />
+            {process.env.DATABASE_URL && <ContactForm />}
           </div>
           <footer className="footer">
-            <span>FIELDWORK STUDIO © 2026</span><span>NAME ONE / NAME TWO</span>
-            <div><a href="https://github.com/" {...liveSite}>GITHUB 01 ↗</a><a href="https://github.com/" {...liveSite}>GITHUB 02 ↗</a></div>
-            <a href="https://wa.me/0000000000" {...liveSite}>WHATSAPP ↗</a>
+            <span>{siteName} © 2026</span>
+            <span><strong>Ansh</strong><br />Web Developer · Frontend &amp; Motion</span>
+            <span><strong>Hardik</strong><br />Web Developer · Backend &amp; Integrations</span>
+            <div>
+              <a href="https://wa.me/918950839323" {...liveSite}>WhatsApp · 89508 39323 ↗</a>
+              <a href="https://wa.me/917011027231" {...liveSite}>WhatsApp · 70110 27231 ↗</a>
+            </div>
           </footer>
         </section>
       </main>

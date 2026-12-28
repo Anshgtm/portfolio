@@ -66,7 +66,7 @@ export async function POST(request: Request) {
       try {
         if (!key || !from || !to) throw new Error('Incomplete notification configuration');
         const { error } = await new Resend(key).emails.send({
-          from, to, replyTo: email, subject: 'New Fieldwork Studio inquiry',
+          from, to, replyTo: email, subject: 'New WiseStudio inquiry',
           text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
         }, { idempotencyKey: `inquiry/${id}` });
         if (error) throw new Error('Notification rejected');
