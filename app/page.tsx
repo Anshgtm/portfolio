@@ -107,23 +107,36 @@ export default function Home() {
         <section className="contact" id="contact">
           <p className="label">HAVE A PROJECT IN MIND?</p>
           <div className="contact-grid">
-            <div>
-              <h2>LET’S MAKE<br />SOMETHING<br />GOOD<span>.</span></h2>
-              <div className="email-actions">
-                <a className="contact-cta" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}`} {...liveSite}>OPEN IN GMAIL <ArrowUpRight size={16} aria-hidden="true" /></a>
-                <CopyEmail email={contactEmail} />
+            <h2>LET’S MAKE<br />SOMETHING<br />GOOD<span className="period">.</span></h2>
+            <div className="contact-details">
+              <div className="contact-channels" role="group" aria-label="Contact WiseStudio">
+                <div className="contact-channel">
+                  <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}`} {...liveSite}>
+                    <strong>Email <ArrowUpRight size={16} aria-hidden="true" /></strong>
+                    <span>{contactEmail}</span>
+                  </a>
+                  <CopyEmail email={contactEmail} />
+                </div>
+                <div className="contact-channel">
+                  <a href="https://wa.me/918950839323" {...liveSite}>
+                    <strong>WhatsApp <ArrowUpRight size={16} aria-hidden="true" /></strong>
+                    <span>+91 89508 39323</span>
+                  </a>
+                </div>
+                <div className="contact-channel">
+                  <a href="https://wa.me/917011027231" {...liveSite}>
+                    <strong>WhatsApp <ArrowUpRight size={16} aria-hidden="true" /></strong>
+                    <span>+91 70110 27231</span>
+                  </a>
+                </div>
               </div>
+              {process.env.DATABASE_URL && <ContactForm />}
             </div>
-            {process.env.DATABASE_URL && <ContactForm />}
           </div>
           <footer className="footer">
             <span>{siteName} © 2026</span>
             <span><strong>Ansh</strong><br />Web Developer · Frontend &amp; Motion</span>
             <span><strong>Hardik</strong><br />Web Developer · Backend &amp; Integrations</span>
-            <div>
-              <a href="https://wa.me/918950839323" {...liveSite}>WhatsApp · 89508 39323 ↗</a>
-              <a href="https://wa.me/917011027231" {...liveSite}>WhatsApp · 70110 27231 ↗</a>
-            </div>
           </footer>
         </section>
       </main>

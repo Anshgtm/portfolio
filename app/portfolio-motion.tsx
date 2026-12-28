@@ -5,7 +5,100 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
+function animatePixel() {
+  const [first, second] = document.querySelectorAll<HTMLElement>('.pixel-i i');
+  const stop = document.querySelector<HTMLElement>('.hero .period');
+  if (!first || !second || !stop) return;
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pixel = document.createElement('div');
+  pixel.className = 'flying-pixel';
+  pixel.setAttribute('aria-hidden', 'true');
+  const timeline = gsap.timeline({ paused: true, onComplete: finish });
+  let done = false;
+
+  function finish() {
+    done = true;
+    timeline.kill();
+    pixel.remove();
+    document.body.classList.add('pixel-ready');
+    document.body.classList.remove('pixel-moving');
+    gsap.set([first, second], { clearProps: 'transform,translate' });
+    window.removeEventListener('scroll', finish);
+    window.removeEventListener('resize', finish);
+    motion.removeEventListener('change', finish);
+  }
+
+  if (motion.matches || window.scrollY > 5) {
+    finish();
+    return;
+  }
+
+  function center(element: HTMLElement) {
+    const rect = element.getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, size: rect.width };
+  }
+
+  window.addEventListener('scroll', finish, { passive: true });
+  window.addEventListener('resize', finish);
+  motion.addEventListener('change', finish);
+
+  void document.fonts.ready.then(() => {
+    if (done) return;
+    const a = center(first);
+    const b = center(second);
+    const c = center(stop);
+    // The last line may still be rising. Aim at its resting baseline.
+    const transform = getComputedStyle(stop.parentElement!).transform;
+    if (transform !== 'none') c.y -= new DOMMatrix(transform).m42;
+
+    document.body.append(pixel);
+    gsap.set(pixel, { xPercent: -50, yPercent: -50, x: a.x, y: a.y, scale: 1 });
+    pixel.style.width = pixel.style.height = a.size + 'px';
+    gsap.set([first, second], { scale: 0 });
+    document.body.classList.add('pixel-moving');
+
+    // One square carries both jumps. Each letter grows a replacement as it leaves.
+    const lift = Math.min(14, a.y - a.size);
+    timeline
+      .to(pixel, { x: b.x, duration: .5, ease: 'sine.inOut' }, .38)
+      .to(pixel, { y: a.y - lift, scale: 1.35, duration: .24, ease: 'power2.out' }, .38)
+      .to(pixel, { y: b.y, scale: 1, duration: .26, ease: 'power1.in' }, .62)
+      .to(first, { scale: 1, duration: .32, ease: 'back.out(1.8)' }, .59)
+      .to(pixel, { scaleY: .76, scaleX: 1.18, duration: .08, ease: 'sine.out' }, .88)
+      .to(pixel, { scaleX: 1, scaleY: 1, duration: .09 }, .96);
+
+    const softenTakeoff = (ease: string) => {
+      const curve = gsap.parseEase(ease);
+      return (t: number) => curve(t - .15 * t * (1 - t) ** 2);
+    };
+    const secondJump = gsap.timeline({ paused: true })
+      .to(pixel, { x: c.x, duration: .92, ease: softenTakeoff('power2.out') }, 0)
+      .to(pixel, { y: b.y - lift * .6, duration: .12, ease: softenTakeoff('power1.out') }, 0)
+      .to(pixel, { y: c.y, duration: .8, ease: 'power1.inOut' }, .12)
+      .to(pixel, { scale: c.size / a.size, rotation: 90, duration: .89, ease: 'sine.inOut' }, .03)
+      .to(second, { scale: 1, duration: .32, ease: 'back.out(1.8)' }, .16)
+      .to(pixel, { scaleX: .9 * c.size / a.size, scaleY: 1.06 * c.size / a.size, duration: .07 }, .92)
+      .to(pixel, { scale: c.size / a.size, duration: .16, ease: 'back.out(1.6)' }, .99);
+    const flightMidpoint = .92 / 2;
+    const flightEnd = .92;
+    const playbackRate = .85 * .7;
+    timeline
+      .fromTo(secondJump, { time: 0 }, { time: flightMidpoint, duration: flightMidpoint / playbackRate, ease: 'none', immediateRender: false }, 1.02)
+      .to(secondJump, { time: flightEnd, duration: (flightEnd - flightMidpoint) / (playbackRate * 1.1), ease: 'none' })
+      .to(secondJump, { time: secondJump.duration(), duration: (secondJump.duration() - flightEnd) / playbackRate, ease: 'none' })
+      .play();
+  });
+
+  return () => {
+    finish();
+    document.body.classList.remove('pixel-ready', 'pixel-moving');
+  };
+}
+
 export function PortfolioMotion() {
+  useEffect(() => animatePixel(), []);
+
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
@@ -53,7 +146,9 @@ export function PortfolioMotion() {
         });
       });
 
-      return () => lenis.destroy();
+      return () => {
+        lenis.destroy();
+      };
     });
 
     return () => media.revert();

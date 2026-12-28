@@ -29,10 +29,10 @@ export function Navigation() {
   return (
     <>
       <header className="nav">
-        <a className="logo" href="#top" aria-label="WiseStudio home" onClick={() => setOpen(false)}>WISE<br />STUDIO</a>
-        <a className="nav-work" href="#work" onClick={() => setOpen(false)}>+ Work</a>
-        <a className="nav-mark" href="#top" aria-label="WiseStudio home" onClick={() => setOpen(false)}>[ W ]</a>
-        <span className="nav-status"><i /> AVAILABLE FOR PROJECTS</span>
+        <a className="studio-logo" href="#top" aria-label="WiseStudio home" onClick={() => setOpen(false)}>
+          <span aria-hidden="true">W<span className="pixel-i">ı<i /></span>se<span className="studio-wordmark-tail">Stud<span className="pixel-i">ı<i /></span>o</span></span>
+        </a>
+        <a href="#work" onClick={() => setOpen(false)}>Work</a>
         <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
         <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           {open ? 'Close' : 'Menu'}
