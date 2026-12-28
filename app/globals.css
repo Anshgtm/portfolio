@@ -1,0 +1,36 @@
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import 'lenis/dist/lenis.css';
+@import '../portfolio.css';
+
+@layer theme, utilities;
+
+/* Each enhancement is scoped to the component that uses it. */
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.reveal { opacity: 1; transform: none; transition: none; }
+.project-image img { height: auto; }
+.work, .services, .intro, .contact { scroll-margin-top: 16px; }
+.contact-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(30px, 6vw, 100px); align-items: center; }
+.contact-grid h2 { font-size: clamp(64px, 10vw, 155px); }
+.contact-form { max-width: 520px; }
+.contact-form label { display: block; margin: 0 0 6px; font-weight: 700; font-size: 14px; }
+.contact-form input, .contact-form textarea {
+  background: #f1f1ec; color: #111; border: 1px solid #111; padding: 10px 12px;
+  width: 100%; border-radius: 0; font: inherit; display: block;
+}
+.contact-form textarea { min-height: 120px; resize: vertical; }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.contact-form p { margin: 6px 0 0; font-size: 14px; }
+.contact-form button { color: #f1f1ec; background: #111; border: 1px solid #111; padding: 12px 16px; cursor: pointer; }
+.contact-form button:disabled { cursor: wait; opacity: .65; }
+.contact-form .contact-trap { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-cta svg { flex: none; }
+.contact-form .status { min-height: 1.25em; }
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .contact-grid h2 { font-size: clamp(52px, 14vw, 105px); }
+  .intro h2, .services .section-title { font-size: clamp(42px, 11vw, 65px); }
+  .contact-form input, .contact-form textarea { font-size: 16px; }
+}

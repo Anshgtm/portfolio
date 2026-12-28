@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Inquiry {
+  id         String    @id @db.Uuid
+  name       String    @db.VarChar(100)
+  email      String    @db.VarChar(254)
+  message    String
+  createdAt  DateTime  @default(now())
+  notifiedAt DateTime?
+}
