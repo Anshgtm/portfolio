@@ -1,0 +1,9 @@
+CREATE TABLE "Inquiry" (
+  "id" UUID NOT NULL,
+  "name" VARCHAR(100) NOT NULL,
+  "email" VARCHAR(254) NOT NULL,
+  "message" TEXT NOT NULL,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "notifiedAt" TIMESTAMP(3),
+  CONSTRAINT "Inquiry_pkey" PRIMARY KEY ("id")
+);

@@ -1,0 +1,97 @@
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import 'lenis/dist/lenis.css';
+@import '../portfolio.css';
+
+@layer theme, utilities;
+
+/* Each enhancement is scoped to the component that uses it. */
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.nav { align-items: center; }
+.studio-logo { display: inline-flex; align-items: center; justify-self: start; font-size: 27px; font-weight: 800; letter-spacing: -.055em; line-height: 1; white-space: nowrap; }
+.studio-wordmark-tail { font-weight: 500; }
+.pixel-i { position: relative; margin-inline: .025em; }
+.pixel-i i {
+  position: absolute; bottom: calc(50% + .27em); left: 50%;
+  width: .22em; aspect-ratio: 1; translate: -40% 0; background: var(--red);
+}
+
+.hero h1 .period, .period {
+  display: inline-block; width: .19em; height: .19em; margin-left: .025em;
+  vertical-align: baseline; overflow: hidden; text-indent: 100%; background: var(--red);
+}
+.contact .period { background: #f1f1ec; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  body:not(.pixel-ready) .hero h1 .period,
+  body:not(.pixel-ready, .pixel-moving) .studio-wordmark-tail .pixel-i i { visibility: hidden; }
+}
+.flying-pixel {
+  position: fixed; top: 0; left: 0; z-index: 20; pointer-events: none;
+  background: var(--red); will-change: transform;
+}
+.menu-open .flying-pixel { visibility: hidden; }
+.back-to-top {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff38;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 2px 8px #0003;
+}
+.back-to-top::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: conic-gradient(white var(--scroll-progress, 0%), #ffffff28 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 2.5px));
+  pointer-events: none;
+}
+.back-to-top[hidden], .menu-open .back-to-top { display: none; }
+.back-to-top:hover, .back-to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.reveal { opacity: 1; transform: none; transition: none; }
+.project-image img { height: auto; }
+.work, .services, .intro, .contact { scroll-margin-top: 16px; }
+.contact { scroll-margin-top: 0; min-height: 100svh; }
+.contact-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(30px, 6vw, 100px); align-items: center; }
+.contact-grid h2 { font-size: clamp(64px, 10vw, 155px); margin: 24px 0; }
+.contact-details { display: grid; gap: 28px; }
+.contact-channels { border-top: 1px solid currentColor; }
+.contact-channel { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; border-bottom: 1px solid currentColor; }
+.contact-channel a { flex: 1 1 195px; display: grid; gap: 4px; padding: 12px 0; }
+.contact-channel strong { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; }
+.contact-channel a:hover strong, .copy-email:hover { text-decoration: underline; }
+.contact-channel a span { font-size: 15px; overflow-wrap: anywhere; }
+.copy-email { background: transparent; color: inherit; border: 0; min-height: 44px; padding: 0; font-size: 13px; font-weight: 700; cursor: pointer; }
+.contact-form { max-width: 520px; }
+.contact-form label { display: block; margin: 0 0 6px; font-weight: 700; font-size: 14px; }
+.contact-form input, .contact-form textarea {
+  background: #f1f1ec; color: #111; border: 1px solid #111; padding: 10px 12px;
+  width: 100%; border-radius: 0; font: inherit; display: block;
+}
+.contact-form textarea { min-height: 120px; resize: vertical; }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.contact-form p { margin: 6px 0 0; font-size: 14px; }
+.contact-form button { color: #f1f1ec; background: #111; border: 1px solid #111; padding: 12px 16px; cursor: pointer; }
+.contact-form button:disabled { cursor: wait; opacity: .65; }
+.contact-form .contact-trap { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-cta svg { flex: none; }
+.contact-form .status { min-height: 1.25em; }
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-details { grid-row: 1; margin-top: 12px; }
+}
+@media (max-width: 700px) {
+  .nav { gap: clamp(9px, 3vw, 24px); }
+  .studio-logo { font-size: clamp(19px, 5vw, 24px); }
+  .contact-grid h2 { font-size: clamp(52px, 14vw, 105px); }
+  .intro h2, .services .section-title { font-size: clamp(42px, 11vw, 65px); }
+  .contact-form input, .contact-form textarea { font-size: 16px; }
+}
