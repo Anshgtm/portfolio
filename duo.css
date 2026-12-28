@@ -36,3 +36,8 @@
   .hero-previews a:nth-child(3){animation-delay:-2.6s}
   .hero-previews a:hover,.hero-previews a:focus-visible{animation-play-state:paused}
 }
+
+.hero-previews a{rotate:-5deg}
+.hero-previews a:nth-child(2){rotate:2deg}
+.hero-previews a:nth-child(3){rotate:5deg}
+.hero-previews a:hover,.hero-previews a:focus-visible{rotate:0deg}
