@@ -1,12 +1,8 @@
 # WiseStudio Portfolio
 
-The Next.js edition of a two-person freelance web studio’s portfolio. The home page includes the scroll-driven 3D project showcase, floating hero previews, compact project index, and SEO and GEO services.
+WiseStudio is a two-person freelance web studio building storefronts, brand websites, and interactive web apps. The portfolio showcases three projects and highlights the studio’s design, development, SEO, and GEO services.
 
-| Branch | Experience |
-| --- | --- |
-| [main](https://github.com/ihardik-dev/portfolio/tree/main) | Original HTML, CSS, and JavaScript portfolio |
-| [duo-frontend](https://github.com/ihardik-dev/portfolio/tree/duo-frontend) | Animated portfolio built with Vite |
-| nextjs-agency | Next.js 16 App Router, React, TypeScript, and a project inquiry form |
+The production branch is `nextjs-agency`. The site runs on Next.js 16 with React, TypeScript, and Tailwind CSS 4. [Live portfolio](https://wisebuild-five.vercel.app/)
 
 ## Run locally
 
@@ -21,7 +17,7 @@ Open [localhost:3000](http://127.0.0.1:3000). Run `npm run typecheck` to check T
 
 ## Configure services
 
-Copy `.env.example` to `.env` for local setup. On Vercel, add the same values in the project’s environment settings.
+Copy `.env.example` to `.env` for local setup. Keep real credentials in the ignored `.env` file or in Vercel’s environment settings. The inquiry form requires a database connection to accept submissions.
 
 - **Supabase PostgreSQL.** Set `DATABASE_URL` to the application’s pooled connection string and `DIRECT_URL` to a direct or session-mode connection for migrations. Run `npm run db:migrate` against the intended database before using the form. Accepted inquiries are stored in the `Inquiry` table.
 - **Resend.** Set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_TO_EMAIL` to enable new inquiry notifications. Use a verified sender domain. If delivery fails, the inquiry remains in PostgreSQL and the failure is reported to server logs and Sentry when configured. Rows with a null `notifiedAt` can be reviewed in Supabase.
@@ -33,7 +29,9 @@ The form uses React Hook Form and shares Zod validation with the Next.js route h
 
 ## Customize
 
-Project links and descriptions live in `lib/site.ts`. Before publishing, replace the placeholder email address, founder names, GitHub URLs, and WhatsApp number in `app/page.tsx`. Use international digits in the WhatsApp URL.
+Edit project links, project descriptions, and the studio email in `lib/site.ts`. Edit team names, roles, and the two WhatsApp links in `app/page.tsx`. Use the country code and digits only in each WhatsApp URL.
+
+## Projects
 
 1. [SOLEN](https://solen-clo.vercel.app/) — fashion storefront
 2. [Delhi Metro Route Planner](https://delhi-metro-route-planner.pages.dev/) — interactive web app
