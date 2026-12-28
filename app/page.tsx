@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { contactEmail, projects, siteName } from '../lib/site';
 import { ContactForm } from './contact-form';
+import { CopyEmail } from './copy-email';
 import { Navigation } from './navigation';
 import { PortfolioMotion } from './portfolio-motion';
 import { ProjectImage } from './project-image';
@@ -108,7 +109,10 @@ export default function Home() {
           <div className="contact-grid">
             <div>
               <h2>LET’S MAKE<br />SOMETHING<br />GOOD<span>.</span></h2>
-              <a className="contact-cta" href={`mailto:${contactEmail}`}>EMAIL THE STUDIO <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <div className="email-actions">
+                <a className="contact-cta" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}`} {...liveSite}>OPEN IN GMAIL <ArrowUpRight size={16} aria-hidden="true" /></a>
+                <CopyEmail email={contactEmail} />
+              </div>
             </div>
             {process.env.DATABASE_URL && <ContactForm />}
           </div>

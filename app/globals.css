@@ -12,6 +12,8 @@
 .work, .services, .intro, .contact { scroll-margin-top: 16px; }
 .contact-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(30px, 6vw, 100px); align-items: center; }
 .contact-grid h2 { font-size: clamp(64px, 10vw, 155px); }
+.email-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.copy-email { background: transparent; border: 1px solid currentColor; border-radius: 4px; padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
 .contact-form { max-width: 520px; }
 .contact-form label { display: block; margin: 0 0 6px; font-weight: 700; font-size: 14px; }
 .contact-form input, .contact-form textarea {
