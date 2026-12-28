@@ -83,9 +83,16 @@ function animatePixel() {
     const flightMidpoint = .92 / 2;
     const flightEnd = .92;
     const playbackRate = .85 * .7;
+    const boost = .1;
+    const rampDistance = .1;
+    const rampEnd = flightMidpoint + rampDistance;
+    const averageRampSpeed = 1 + boost / 2;
+    // Integrate a smoothstep speed ramp so its endpoints match the adjoining speeds.
+    const rampEase = (t: number) => (t + boost * (t ** 3 - t ** 4 / 2)) / averageRampSpeed;
     timeline
       .fromTo(secondJump, { time: 0 }, { time: flightMidpoint, duration: flightMidpoint / playbackRate, ease: 'none', immediateRender: false }, 1.02)
-      .to(secondJump, { time: flightEnd, duration: (flightEnd - flightMidpoint) / (playbackRate * 1.1), ease: 'none' })
+      .to(secondJump, { time: rampEnd, duration: rampDistance / (playbackRate * averageRampSpeed), ease: rampEase })
+      .to(secondJump, { time: flightEnd, duration: (flightEnd - rampEnd) / (playbackRate * (1 + boost)), ease: 'none' })
       .to(secondJump, { time: secondJump.duration(), duration: (secondJump.duration() - flightEnd) / playbackRate, ease: 'none' })
       .play();
   });
