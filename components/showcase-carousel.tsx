@@ -2,16 +2,14 @@
 
 import { ArrowUpRight } from 'lucide-react';
 import {
-  animate,
   motion,
-  useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue,
 } from 'motion/react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 
 export interface ShowcaseSlide {
   id: string;
@@ -19,21 +17,6 @@ export interface ShowcaseSlide {
   type: string;
   url: string;
   image: ReactNode;
-}
-
-const AUTO_INTERVAL_MS = 2800;
-
-function wrapDistance(raw: number, total: number) {
-  if (total <= 1) return raw;
-  const half = total / 2;
-  let d = ((raw % total) + total) % total;
-  if (d > half) d -= total;
-  return d;
-}
-
-function wrapIndex(value: number, total: number) {
-  if (total <= 0) return 0;
-  return ((value % total) + total) % total;
 }
 
 interface OffsetCardProps {
@@ -45,8 +28,7 @@ interface OffsetCardProps {
 }
 
 function OffsetCard({ slide, index, position, isActive, total }: OffsetCardProps) {
-  // Continuously wrapped signed distance from center: 0 = centered, -1 = left, +1 = right
-  const offset = useTransform(position, (pos) => wrapDistance(index - pos, total));
+  const offset = useTransform(position, (pos) => index - pos);
 
   const x = useTransform(offset, [-2, -1, 0, 1, 2], ['-142%', '-76%', '0%', '76%', '142%']);
   const y = useTransform(offset, [-2, -1, 0, 1, 2], [44, 16, 0, 16, 44]);
@@ -101,64 +83,38 @@ export function ShowcaseCarousel({ slides }: { slides: ShowcaseSlide[] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-  const [manualTick, setManualTick] = useState(0);
   const total = slides.length;
 
-  // Auto-advance cursor (moves continuously forward across the infinite loop)
-  const autoCursor = useMotionValue(0);
-
-  // Subtle scroll-linked offset so vertical scrolling also glides cards sideways
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end end'],
   });
-  const scrollOffset = useTransform(scrollYProgress, [0, 1], [0, Math.max(0, total - 1)]);
-
-  // Combined offset-linked position (auto side-scroll + vertical scroll)
-  const position = useTransform([autoCursor, scrollOffset], ([a, s]) => (a as number) + (s as number));
+  const position = useTransform(scrollYProgress, (scrollProgress) => {
+    const raw = scrollProgress * Math.max(0, total - 1);
+    const centeredSlide = Math.floor(raw);
+    const progress = raw - centeredSlide;
+    // Slow down around each center, with a longer hold as a card starts to leave.
+    const centerEase = 0.18 * Math.sin(2 * Math.PI * progress) / (2 * Math.PI);
+    const departureHold = 0.10 * Math.sin(Math.PI * progress) ** 2;
+    return centeredSlide + progress - centerEase - departureHold;
+  });
 
   const headingY = useTransform(scrollYProgress, [0, 1], [32, -32]);
-  const headingOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.95, 0.72, 0.95]);
-  const progressScaleX = useTransform(position, (pos) => (wrapIndex(Math.round(pos), total) + 1) / Math.max(1, total));
+  const distanceFromCenter = useTransform(position, (pos) => Math.abs(pos - Math.round(pos)));
+  const headingOpacity = useTransform(distanceFromCenter, [0.375, 0.5], [0, 0.85]);
+  const progressScaleX = useTransform(position, (pos) => (Math.round(pos) + 1) / Math.max(1, total));
 
   useMotionValueEvent(position, 'change', (latest) => {
-    const next = wrapIndex(Math.round(latest), total);
+    const next = Math.round(latest);
     if (next !== activeIndex) setActiveIndex(next);
   });
 
-  // Smooth automatic sideways scroll every AUTO_INTERVAL_MS
-  useEffect(() => {
-    if (reduceMotion || isHovered || total <= 1) return;
-
-    let anim: ReturnType<typeof animate> | undefined;
-    const id = window.setInterval(() => {
-      const nextTarget = Math.round(autoCursor.get()) + 1;
-      anim = animate(autoCursor, nextTarget, {
-        type: 'spring',
-        stiffness: 90,
-        damping: 20,
-        mass: 0.9,
-      });
-    }, AUTO_INTERVAL_MS);
-
-    return () => {
-      window.clearInterval(id);
-      anim?.stop();
-    };
-  }, [autoCursor, isHovered, manualTick, reduceMotion, total]);
-
   const goToSlide = (targetIndex: number) => {
-    if (total <= 1) return;
-    const currentPos = position.get();
-    const delta = wrapDistance(targetIndex - currentPos, total);
-    animate(autoCursor, autoCursor.get() + delta, {
-      type: 'spring',
-      stiffness: 110,
-      damping: 22,
-      mass: 0.85,
-    });
-    setManualTick((t) => t + 1);
+    const section = sectionRef.current;
+    if (!section || total <= 1) return;
+    const { top, height } = section.getBoundingClientRect();
+    const travel = Math.max(0, height - document.documentElement.clientHeight);
+    window.scrollTo({ top: window.scrollY + top + travel * targetIndex / (total - 1), behavior: 'smooth' });
   };
 
   if (reduceMotion) {
@@ -209,7 +165,7 @@ export function ShowcaseCarousel({ slides }: { slides: ShowcaseSlide[] }) {
       <div className="showcase-sticky">
         <div className="showcase-top">
           <span>{String(total).padStart(2, '0')} PROJECTS. {String(total).padStart(2, '0')} DIFFERENT WORLDS.</span>
-          <span>AUTO-SCROLLING · SCROLL TO EXPLORE ↓</span>
+          <span>SCROLL TO EXPLORE ↓</span>
         </div>
 
         <motion.div
@@ -225,10 +181,6 @@ export function ShowcaseCarousel({ slides }: { slides: ShowcaseSlide[] }) {
           role="region"
           aria-roledescription="carousel"
           aria-label="Featured projects"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          onFocusCapture={() => setIsHovered(true)}
-          onBlurCapture={() => setIsHovered(false)}
         >
           {slides.map((slide, index) => (
             <OffsetCard
@@ -242,11 +194,7 @@ export function ShowcaseCarousel({ slides }: { slides: ShowcaseSlide[] }) {
           ))}
         </div>
 
-        <div
-          className="carousel-controls"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
+        <div className="carousel-controls">
           <div className="carousel-indicator">
             <div className="carousel-dots" role="tablist" aria-label="Choose project slide">
               {slides.map((slide, index) => (

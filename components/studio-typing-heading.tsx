@@ -1,102 +1,65 @@
 'use client';
 
-import {
-  TypingText,
-  TypingTextCursor,
-} from '@animate-ui/react/primitives/texts/typing';
 import { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'motion/react';
+import { useInView } from 'motion/react';
 
-const LINE_1 = 'A STUDIO FOR';
-const LINE_2 = 'MAKING THINGS';
-const LINE_3 = 'THAT MATTER';
-const CHAR_MS = 55;
-const LINE_1_DELAY = 0;
-const LINE_2_DELAY = LINE_1.length * CHAR_MS + 90;
-const LINE_3_DELAY = LINE_2_DELAY + LINE_2.length * CHAR_MS + 90;
-const PERIOD_DELAY = LINE_3_DELAY + LINE_3.length * CHAR_MS + 60;
-const REPEAT_PAUSE_MS = 5000;
+const LINES = ['A STUDIO FOR', 'MAKING THINGS', 'THAT MATTER'];
+const CHAR_MS = 65;
+const CURSOR_BLINK_MS = 1430;
+const TOTAL_LETTERS = LINES.join('').length;
 
 export function StudioTypingHeading() {
   const ref = useRef<HTMLHeadingElement>(null);
-  const inView = useInView(ref, { margin: '0px 0px -10% 0px' });
-  const reduceMotion = useReducedMotion();
-  const [cycle, setCycle] = useState(0);
-  const [showPeriod, setShowPeriod] = useState(false);
+  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
+  const [typed, setTyped] = useState(0);
+  const [cursorHidden, setCursorHidden] = useState(false);
+  const finished = typed > TOTAL_LETTERS;
 
   useEffect(() => {
-    if (!inView || reduceMotion) {
-      if (reduceMotion) setShowPeriod(true);
-      return;
-    }
+    if (!inView || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    setShowPeriod(false);
-    const periodTimer = window.setTimeout(() => setShowPeriod(true), PERIOD_DELAY);
-    const repeatTimer = window.setTimeout(
-      () => setCycle((c) => c + 1),
-      PERIOD_DELAY + REPEAT_PAUSE_MS,
-    );
+    let count = 0;
+    let hideCursorTimer: number | undefined;
+    const timer = window.setInterval(() => {
+      count += 1;
+      setTyped(count);
+      if (count > TOTAL_LETTERS) {
+        window.clearInterval(timer);
+        hideCursorTimer = window.setTimeout(() => setCursorHidden(true), CURSOR_BLINK_MS);
+      }
+    }, CHAR_MS);
 
     return () => {
-      window.clearTimeout(periodTimer);
-      window.clearTimeout(repeatTimer);
+      window.clearInterval(timer);
+      window.clearTimeout(hideCursorTimer);
     };
-  }, [cycle, inView, reduceMotion]);
+  }, [inView]);
+
+  let lineStart = 0;
 
   return (
-    <h2 ref={ref} className="reveal">
-      <TypingText
-        key={`l1-${cycle}`}
-        text={LINE_1}
-        duration={CHAR_MS}
-        delay={LINE_1_DELAY}
-        inView
-        inViewOnce
-        inViewMargin="0px 0px -10% 0px"
-      />
-      <br />
-      <span className="studio-line-indent">
-        <TypingText
-          key={`l2-${cycle}`}
-          text={LINE_2}
-          duration={CHAR_MS}
-          delay={LINE_2_DELAY}
-          inView
-          inViewOnce
-          inViewMargin="0px 0px -10% 0px"
-        />
-      </span>
-      <br />
-      <TypingText
-        key={`l3-${cycle}`}
-        text={LINE_3}
-        duration={CHAR_MS}
-        delay={LINE_3_DELAY}
-        inView
-        inViewOnce
-        inViewMargin="0px 0px -10% 0px"
-      >
-        <span
-          className="period"
-          aria-hidden="true"
-          style={{
-            opacity: showPeriod ? 1 : 0,
-            transition: 'opacity 0.2s ease',
-          }}
-        >
-          .
-        </span>
-        <TypingTextCursor
-          className="rounded-full"
-          style={{
-            height: '0.72em',
-            width: '0.06em',
-            marginLeft: '0.12em',
-            transform: 'translateY(0.06em)',
-            backgroundColor: 'var(--red)',
-          }}
-        />
-      </TypingText>
+    <h2 ref={ref} className="reveal" aria-label={LINES.join(' ') + '.'}>
+      {LINES.map((line, index) => {
+        const visibleLetters = Math.max(0, Math.min(typed - lineStart, line.length));
+        const lastLine = index === LINES.length - 1;
+        const showCursor = inView && !finished && typed >= lineStart &&
+          (visibleLetters < line.length || lastLine);
+        lineStart += line.length;
+
+        return (
+          <span key={line} aria-hidden="true" className="studio-typing-line">
+            <span className={index === 1 ? 'studio-line-indent' : undefined}>
+              {line.slice(0, visibleLetters)}
+              {showCursor && <span className="studio-typing-cursor" />}
+              <span className="studio-typing-pending">{line.slice(visibleLetters)}</span>
+              {lastLine && <span className={finished ? 'period' : 'period studio-typing-pending'}>.</span>}
+              {lastLine && finished && !cursorHidden && (
+                <span className="studio-typing-cursor studio-typing-cursor-blink" />
+              )}
+            </span>
+          </span>
+        );
+      })}
     </h2>
   );
 }
