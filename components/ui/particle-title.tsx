@@ -459,7 +459,7 @@ export interface ParticleTitleProps {
   text?: string;
   /** Optional multi-line array for hero display mode (e.g. ["WE BUILD", "FOR THE", "WEB."]). */
   lines?: string[];
-  /** Visual variant: "default" keeps the glowing card look, "hero" matches WiseStudio's Anton hero headline. */
+  /** Visual variant: "default" keeps the glowing card look, "hero" matches WiseBuild's Anton hero headline. */
   variant?: "default" | "hero";
   className?: string;
 }

@@ -104,7 +104,7 @@ export default function Home() {
           <div className="contact-grid">
             <h2>LET’S MAKE<br />SOMETHING<br />GOOD<span className="period">.</span></h2>
             <div className="contact-details">
-              <div className="contact-channels" role="group" aria-label="Contact WiseStudio">
+              <div className="contact-channels" role="group" aria-label="Contact WiseBuild">
                 <div className="contact-channel">
                   <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}`} {...liveSite}>
                     <strong>Email <ArrowUpRight size={16} aria-hidden="true" /></strong>

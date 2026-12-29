@@ -29,8 +29,8 @@ export function Navigation() {
   return (
     <>
       <header className="nav">
-        <a className="studio-logo" href="#top" aria-label="WiseStudio home" onClick={() => setOpen(false)}>
-          <span aria-hidden="true">W<span className="pixel-i">ı<i /></span>se<span className="studio-wordmark-tail">Stud<span className="pixel-i">ı<i /></span>o</span></span>
+        <a className="studio-logo" href="#top" aria-label="WiseBuild home" onClick={() => setOpen(false)}>
+          <span aria-hidden="true">W<span className="pixel-i">ı<i /></span>se<span className="studio-wordmark-tail">Bu<span className="pixel-i">ı<i /></span>ld</span></span>
         </a>
         <a href="#work" onClick={() => setOpen(false)}>Work</a>
         <a href="#contact" onClick={() => setOpen(false)}>Contact</a>

@@ -1,6 +1,6 @@
-# WiseStudio Portfolio
+# WiseBuild Portfolio
 
-WiseStudio is a two-person freelance web studio building storefronts, brand websites, and interactive web apps. The portfolio showcases three projects and highlights the studio’s design, development, SEO, and GEO services.
+WiseBuild is a two-person freelance web studio building storefronts, brand websites, and interactive web apps. The portfolio showcases three projects and highlights the studio’s design, development, SEO, and GEO services.
 
 The production branch is `nextjs-agency`. The site runs on Next.js 16 with React, TypeScript, and Tailwind CSS 4. [Live portfolio](https://wisebuild-five.vercel.app/)
 
