@@ -11,7 +11,7 @@ type Box = { x: number; y: number; w: number; h: number };
 type Field = { cx: number; cy: number; rx: number; ry: number };
 type Mode = "smoke" | "vortex" | "sand" | "burst" | "sweep" | "absorb";
 type Blob = { rgb: RGB; a: number; fx: number; fy: number; fw: number; fh: number };
-type Palette = { ink: RGB; page: RGB; blobs: Blob[]; period?: RGB };
+type Palette = { ink: RGB; page: RGB; blobs: Blob[] };
 
 const MODES: Mode[] = ["smoke", "vortex", "sand", "burst", "sweep", "absorb"];
 const TIMING = { hold: 4500, field: 180, travel: 1400 };
@@ -37,7 +37,6 @@ const DARK: Palette = {
 const HERO_PALETTE: Palette = {
   ink: [17, 17, 17],
   page: [239, 239, 235],
-  period: [214, 41, 41],
   blobs: [
     { rgb: [214, 41, 41], a: 0.14, fx: 0.15, fy: 0.15, fw: 0.45, fh: 0.65 },
     { rgb: [213, 219, 189], a: 0.45, fx: 0.42, fy: 0.25, fw: 0.48, fh: 0.6 },
@@ -130,7 +129,7 @@ function sampleFieldPoint(pal: Palette, rand: () => number, f: Field, A: Box) {
 type Cell = {
   rx: number; ry: number; rw: number; rh: number; hx: number; hy: number; nx: number; ny: number;
   r1: number; r2: number; r3: number; size: number; fx: number; fy: number; fc: RGB;
-  lt: number; bend: number; pa: number; isPeriod?: boolean;
+  lt: number; bend: number; pa: number;
 };
 type Phase = "text" | "dissolving" | "field" | "gathering";
 
@@ -169,7 +168,6 @@ interface EngineOptions {
   lines: string[];
   pal: Palette;
   heroMode: boolean;
-  periodColor?: string;
 }
 
 function createEngine(cv: HTMLCanvasElement, options: EngineOptions): Engine | null {
@@ -191,7 +189,7 @@ function createEngine(cv: HTMLCanvasElement, options: EngineOptions): Engine | n
       const q = sampleFieldPoint(pal, r, field, box);
       p.fx = q.x;
       p.fy = q.y;
-      p.fc = p.isPeriod && pal.period ? pal.period : q.c;
+      p.fc = q.c;
     }
   }
 
@@ -252,11 +250,12 @@ function createEngine(cv: HTMLCanvasElement, options: EngineOptions): Engine | n
           o.textAlign = "left";
           const startX = W / 2 - fullW / 2;
           o.fillText(textOnly, startX, y);
-          // Match the site's square red period rendered via CSS on the real DOM anchor
-          o.fillStyle = options.periodColor || "#d62929";
-          const metrics = o.measureText(textOnly);
-          const baselineY = y + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) * 0.5;
-          o.fillRect(startX + m.width + gap, baselineY - sq, sq, sq);
+          const period = cv.parentElement?.querySelector<HTMLElement>(".hero-particle-period");
+          if (period) {
+            period.style.left = `calc(50% + ${startX + m.width + gap - W / 2}px)`;
+            period.style.top = `calc(50% + ${y + m.actualBoundingBoxDescent - sq - H / 2}px)`;
+            period.style.width = period.style.height = `${sq}px`;
+          }
         } else {
           o.textAlign = "center";
           o.fillText(line, W / 2, y);
@@ -296,18 +295,16 @@ function createEngine(cv: HTMLCanvasElement, options: EngineOptions): Engine | n
         for (let x = X0; x < X1; x += cs) {
           const w = Math.min(cs, cv.width - x), h = Math.min(cs, cv.height - y);
           let hit = false;
-          let redCount = 0;
           for (let yy = y; yy < y + h && !hit; yy++) {
             for (let xx = x; xx < x + w; xx++) {
               const i = (yy * cv.width + xx) * 4;
               if (d[i + 3] > 0) {
                 hit = true;
-                if (d[i] > 160 && d[i + 1] < 90) redCount++;
                 break;
               }
             }
           }
-          if (hit) pts.push([x, y, w, h, 0, 0, redCount > 0 ? 1 : 0]);
+          if (hit) pts.push([x, y, w, h, 0, 0]);
         }
       }
       if (pts.length <= maxPts) break;
@@ -331,7 +328,7 @@ function createEngine(cv: HTMLCanvasElement, options: EngineOptions): Engine | n
         nx: (p[4] - minX) / Math.max(1, maxX - minX),
         ny: (p[5] - totalTop) / Math.max(1, totalHeight),
         r1: r(), r2: r(), r3: r(), size, fx: 0, fy: 0, fc: [0, 0, 0] as RGB,
-        lt: 0, bend: 0, pa: 0, isPeriod: p[6] === 1,
+        lt: 0, bend: 0, pa: 0,
       };
     });
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -367,7 +364,7 @@ function createEngine(cv: HTMLCanvasElement, options: EngineOptions): Engine | n
       let alpha = 0.1 + 0.9 * (1 - smooth((e - 0.45) / 0.55));
       alpha *= out ? 1 - smooth((lt - 0.85) / 0.15) : smooth(lt / 0.15) * (1 - p.pa);
       if (alpha <= 0.004) continue;
-      const baseInk = p.isPeriod && pal.period ? pal.period : pal.ink;
+      const baseInk = pal.ink;
       c.globalAlpha = Math.min(1, alpha);
       c.fillStyle = rgbStr(baseInk, p.fc, smooth(e / 0.6));
       c.beginPath(); c.arc(q[0], q[1], (p.size * mix(1, 1.7, smooth(e))) / 2, 0, 6.2832); c.fill();
@@ -381,7 +378,11 @@ function createEngine(cv: HTMLCanvasElement, options: EngineOptions): Engine | n
   function enter(next: Phase) {
     phase = next; phaseStart = performance.now(); stopWork();
     if (!active || destroyed) return;
-    if (next === "text") { intro = false; drawRealText(); timer = window.setTimeout(advance, TIMING.hold); }
+    if (next === "text") {
+      intro = false;
+      drawRealText();
+      if (!heroMode) timer = window.setTimeout(advance, TIMING.hold);
+    }
     else if (next === "field") {
       ctx!.setTransform(1, 0, 0, 1, 0, 0); ctx!.clearRect(0, 0, cv.width, cv.height); ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       timer = window.setTimeout(advance, TIMING.field);
@@ -465,8 +466,8 @@ export interface ParticleTitleProps {
 
 /**
  * A title that dissolves into drifting dust inside a soft glow, then gathers back into crisp text.
- * Six dissolve styles rotate. Adapts to light and dark themes, pauses when off-screen or when the tab
- * is hidden, and shows plain text when prefers-reduced-motion is set.
+ * The hero gathers once. The default variant cycles through six dissolve styles.
+ * Pauses when off-screen or when the tab is hidden, and respects reduced motion.
  */
 export function ParticleTitle({
   text = "What will you create today?",
@@ -496,9 +497,8 @@ export function ParticleTitle({
       if (disposed) return;
       engine = createEngine(cv, {
         lines: linesKey.split("\n"),
-        pal: heroMode ? HERO_PALETTE : dark ? DARK : LIGHT,
+        pal,
         heroMode,
-        periodColor: "#d62929",
       });
       sync();
     };
@@ -531,7 +531,7 @@ export function ParticleTitle({
       ro.disconnect();
       engine?.destroy();
     };
-  }, [reduce, dark, heroMode, linesKey]);
+  }, [reduce, pal, heroMode, linesKey]);
 
   const blobPos = ["left-[4%] top-[8%] w-[62%] h-[78%]", "left-[44%] top-[22%] w-[54%] h-[70%]", "left-[30%] top-[44%] w-[44%] h-[56%]"];
 
@@ -540,7 +540,7 @@ export function ParticleTitle({
       <div className={`relative isolate flex w-full items-center justify-center ${className}`}>
         <div className="relative flex w-full items-center justify-center">
           <h1
-            className={reduce ? undefined : "opacity-0 select-none pointer-events-none"}
+            className={reduce ? undefined : "text-transparent select-none pointer-events-none"}
             aria-label={resolvedLines.join(" ")}
           >
             {resolvedLines.map((line, i) => {
@@ -551,7 +551,7 @@ export function ParticleTitle({
                   {hasPeriod ? (
                     <>
                       {line.slice(0, -1)}
-                      <span className="period">.</span>
+                      {reduce && <span className="period">.</span>}
                     </>
                   ) : (
                     line
@@ -561,11 +561,16 @@ export function ParticleTitle({
             })}
           </h1>
           {!reduce && (
-            <canvas
-              ref={canvasRef}
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-[12vw] -inset-y-[12vh] h-[calc(100%+24vh)] w-[calc(100%+24vw)]"
-            />
+            <>
+              <canvas
+                ref={canvasRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-[12vw] -inset-y-[12vh] h-[calc(100%+24vh)] w-[calc(100%+24vw)]"
+              />
+              {resolvedLines.at(-1)?.endsWith(".") && (
+                <span className="period hero-particle-period" aria-hidden="true" />
+              )}
+            </>
           )}
         </div>
       </div>

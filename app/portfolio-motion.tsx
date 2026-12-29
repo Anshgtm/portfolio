@@ -43,7 +43,7 @@ function animatePixel() {
   window.addEventListener('resize', finish);
   motion.addEventListener('change', finish);
 
-  void document.fonts.ready.then(() => {
+  const start = () => {
     if (done) return;
     const a = center(first);
     const b = center(second);
@@ -95,7 +95,9 @@ function animatePixel() {
       .to(secondJump, { time: flightEnd, duration: (flightEnd - rampEnd) / (playbackRate * (1 + boost)), ease: 'none' })
       .to(secondJump, { time: secondJump.duration(), duration: (secondJump.duration() - flightEnd) / playbackRate, ease: 'none' })
       .play();
-  });
+  };
+
+  void document.fonts.ready.then(() => requestAnimationFrame(start));
 
   return () => {
     finish();
