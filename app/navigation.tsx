@@ -1,14 +1,16 @@
 'use client';
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
-const sections = ['Work', 'Studio', 'Services', 'Contact'];
+const sections = ['Work', 'Studio', 'Services', 'Pricing', 'Contact'];
 
-export function Navigation() {
+export function Navigation({ onPricing = false }: { onPricing?: boolean }) {
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
   const toggle = useRef<HTMLButtonElement>(null);
+  const homeSection = (section: string) => `${onPricing ? '/' : ''}#${section}`;
 
   useEffect(() => {
     if (!open) return;
@@ -29,11 +31,12 @@ export function Navigation() {
   return (
     <>
       <header className="nav">
-        <a className="studio-logo" href="#top" aria-label="WiseBuild home" onClick={() => setOpen(false)}>
+        <a className="studio-logo" href={homeSection('top')} aria-label="WiseBuild home" onClick={() => setOpen(false)}>
           <span aria-hidden="true">W<span className="pixel-i">ı<i /></span>se<span className="studio-wordmark-tail">Bu<span className="pixel-i">ı<i /></span>ld</span></span>
         </a>
-        <a href="#work" onClick={() => setOpen(false)}>Work</a>
-        <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
+        <a href={homeSection('work')} onClick={() => setOpen(false)}>Work</a>
+        <Link href="/pricing" aria-current={onPricing ? 'page' : undefined} onClick={() => setOpen(false)}>Pricing</Link>
+        <a href={homeSection('contact')} onClick={() => setOpen(false)}>Contact</a>
         <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           {open ? 'Close' : 'Menu'}
         </button>
@@ -47,8 +50,12 @@ export function Navigation() {
               <div className="menu-inner">
                 <span>INDEPENDENT WEB STUDIO / 01—03</span>
                 <nav aria-label="Main navigation">
-                  {sections.map((section, index) => (
-                    <a key={section} href={`#${section.toLowerCase()}`} onClick={() => setOpen(false)}>
+                  {sections.map((section, index) => section === 'Pricing' ? (
+                    <Link key={section} href="/pricing" aria-current={onPricing ? 'page' : undefined} onClick={() => setOpen(false)}>
+                      {section} <sup>0{index + 1}</sup>
+                    </Link>
+                  ) : (
+                    <a key={section} href={homeSection(section.toLowerCase())} onClick={() => setOpen(false)}>
                       {section} <sup>0{index + 1}</sup>
                     </a>
                   ))}
