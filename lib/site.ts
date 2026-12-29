@@ -16,6 +16,11 @@ export const projects = [
     id: 'kiln', name: 'Kiln & Crema', type: 'Hospitality website', alt: 'Kiln and Crema café website',
     url: 'https://kiln-and-crema.vercel.app/', cloudinaryId: process.env.CLOUDINARY_KILN_ID,
   },
+  {
+    id: 'repomentor', name: 'RepoMentor', type: 'AI developer tool', alt: 'RepoMentor codebase analysis interface',
+    url: 'https://repomentor-nu.vercel.app/', cloudinaryId: process.env.CLOUDINARY_REPOMENTOR_ID,
+    image: '/repomentor-1440.jpg',
+  },
 ] as const;
 
 export type Project = (typeof projects)[number];

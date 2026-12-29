@@ -1,4 +1,7 @@
 import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react';
+import { ShowcaseCarousel } from '../components/showcase-carousel';
+import { StudioTypingHeading } from '../components/studio-typing-heading';
+import { ParticleTitle } from '../components/ui/particle-title';
 import { contactEmail, projects, siteName } from '../lib/site';
 import { ContactForm } from './contact-form';
 import { CopyEmail } from './copy-email';
@@ -23,7 +26,7 @@ export default function Home() {
       <main id="top">
         <section className="hero">
           <div className="hero-side left">A two-person<br />web studio</div>
-          <h1><span>WE BUILD</span><span>FOR THE</span><span>WEB<span className="period">.</span></span></h1>
+          <ParticleTitle variant="hero" lines={['WE BUILD', 'FOR THE', 'WEB.']} />
           <div className="hero-side right">Storefronts, brand websites<br />and interactive web apps<br />made to move people.</div>
           <div className="hero-previews" aria-label="Featured projects">
             {projects.map((project) => (
@@ -36,37 +39,29 @@ export default function Home() {
           <div className="hero-bottom">
             <span>INDEPENDENT BY DESIGN</span>
             <a className="inline-flex items-center gap-1" href="#work">SCROLL TO EXPLORE <ArrowDown size={12} aria-hidden="true" /></a>
-            <span>SELECTED WORK / 01—03</span>
+            <span>SELECTED WORK / 01—0{projects.length}</span>
           </div>
         </section>
 
-        <section className="showcase" aria-label="Interactive project showcase">
-          <div className="showcase-sticky">
-            <div className="showcase-top"><span>THREE PROJECTS. THREE DIFFERENT WORLDS.</span><span>SCROLL TO EXPLORE ↓</span></div>
-            <div className="showcase-heading" aria-hidden="true">MADE FOR<br /><em>THE WEB.</em></div>
-            <div className="showcase-scene" aria-label="Project previews">
-              {projects.map((project, index) => (
-                <a key={project.id} className={`showcase-card card-${project.id}`} href={project.url} {...liveSite}>
-                  <ProjectImage project={project} sizes="(prefers-reduced-motion: reduce) 95vw, (max-width: 700px) 68vw, (max-width: 1530px) 49vw, 740px" decorative />
-                  <span><b className="uppercase">0{index + 1} / {project.name}</b><span>VIEW LIVE ↗</span></span>
-                </a>
-              ))}
-            </div>
-            <div className="showcase-bottom"><span>DESIGNED TO BE SEEN.</span><span>BUILT TO BE USED.</span></div>
-          </div>
-        </section>
-
-        <div className="film" aria-hidden="true">
-          <div className="film-track">
-            {[...projects, ...projects].map((project, index) => (
-              <ProjectImage key={index} project={project} sizes="(max-width: 960px) 240px, 25vw" decorative />
-            ))}
-          </div>
-        </div>
+        <ShowcaseCarousel
+          slides={projects.map((project) => ({
+            id: project.id,
+            name: project.name,
+            type: project.type,
+            url: project.url,
+            image: (
+              <ProjectImage
+                project={project}
+                sizes="(prefers-reduced-motion: reduce) 95vw, (max-width: 700px) 82vw, (max-width: 1400px) 58vw, 760px"
+                decorative
+              />
+            ),
+          }))}
+        />
 
         <section className="intro" id="studio">
           <p className="label reveal">A LITTLE ABOUT US / 01</p>
-          <h2 className="reveal">A STUDIO FOR<br /><span>MAKING THINGS</span><br />THAT MATTER<span className="period">.</span></h2>
+          <StudioTypingHeading />
           <div className="intro-bottom reveal">
             <p>We’re a two-person web studio building storefronts, brand websites, and interactive web apps.</p>
             <a className="round-link" href="#contact">START A PROJECT <span>↗</span></a>
@@ -74,19 +69,19 @@ export default function Home() {
         </section>
 
         <section className="work" id="work">
-          <div className="section-head"><span>SELECTED WORK</span><span>01 — 03</span></div>
+          <div className="section-head"><span>SELECTED WORK</span><span>01 — 0{projects.length}</span></div>
           <h2 className="section-title reveal">THE WORK<span className="period">.</span></h2>
           <div className="project-grid">
             {projects.map((project, index) => (
               <article className="project reveal" key={project.id}>
                 <a className="project-image" href={project.url} aria-label={`Visit ${project.name} website`} {...liveSite}>
-                  <ProjectImage project={project} sizes="(max-width: 700px) 38vw, 30vw" />
+                  <ProjectImage project={project} sizes="(max-width: 700px) 38vw, 45vw" />
                   <span className="view">VIEW SITE ↗</span>
                 </a>
                 <div className="project-meta">
                   <h3 className="uppercase">{project.name}</h3>
                   <p className="uppercase">{project.type}<br />DESIGN / DEVELOPMENT</p>
-                  <span>0{index + 1} / 03</span>
+                  <span>0{index + 1} / 0{projects.length}</span>
                 </div>
               </article>
             ))}

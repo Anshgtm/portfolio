@@ -18,7 +18,9 @@ export function ProjectImage({ project, sizes, decorative = false, eager = false
     loading: eager ? 'eager' as const : 'lazy' as const,
   };
 
+  const fallbackSrc = 'image' in project ? project.image : `/${project.id}-1440.webp`;
+
   return cloud && project.cloudinaryId
     ? <CloudinaryImage {...props} src={`${cloud}/${project.cloudinaryId}`} />
-    : <Image {...props} src={`/${project.id}-1440.webp`} />;
+    : <Image {...props} src={fallbackSrc} />;
 }
