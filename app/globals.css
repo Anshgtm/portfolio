@@ -106,7 +106,10 @@
   .showcase-bottom { left: 15px; right: 74px; }
   .showcase-bottom .carousel-counter { display: none; }
 }
-.nav { align-items: center; }
+.nav { align-items: center; grid-template-columns: 1fr repeat(4, auto); }
+.nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: .3em; }
+.menu { overflow-y: auto; }
+.menu nav a { font-size: clamp(42px, min(8vw, 13svh), 112px); }
 .studio-logo { display: inline-flex; align-items: center; justify-self: start; font-size: 27px; font-weight: 800; letter-spacing: -.055em; line-height: 1; white-space: nowrap; }
 .studio-wordmark-tail { font-weight: 500; }
 .pixel-i { position: relative; margin-inline: .025em; }
