@@ -14,7 +14,7 @@ type Blob = { rgb: RGB; a: number; fx: number; fy: number; fw: number; fh: numbe
 type Palette = { ink: RGB; page: RGB; blobs: Blob[] };
 
 const MODES: Mode[] = ["smoke", "vortex", "sand", "burst", "sweep", "absorb"];
-const TIMING = { hold: 4500, field: 180, travel: 1400 };
+const TIMING = { hold: 5000, field: 180, travel: 1400 };
 
 const LIGHT: Palette = {
   ink: [32, 32, 32],
@@ -381,7 +381,7 @@ function createEngine(cv: HTMLCanvasElement, options: EngineOptions): Engine | n
     if (next === "text") {
       intro = false;
       drawRealText();
-      if (!heroMode) timer = window.setTimeout(advance, TIMING.hold);
+      timer = window.setTimeout(advance, TIMING.hold);
     }
     else if (next === "field") {
       ctx!.setTransform(1, 0, 0, 1, 0, 0); ctx!.clearRect(0, 0, cv.width, cv.height); ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -466,8 +466,7 @@ export interface ParticleTitleProps {
 
 /**
  * A title that dissolves into drifting dust inside a soft glow, then gathers back into crisp text.
- * The hero gathers once. The default variant cycles through six dissolve styles.
- * Pauses when off-screen or when the tab is hidden, and respects reduced motion.
+ * Cycles through six dissolve styles, pauses when off-screen or when the tab is hidden, and respects reduced motion.
  */
 export function ParticleTitle({
   text = "What will you create today?",
