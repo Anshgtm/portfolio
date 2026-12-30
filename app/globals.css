@@ -127,7 +127,7 @@
 .contact .period { background: #f1f1ec; }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   body:not(.pixel-ready) .hero .period,
-  body:not(.pixel-ready, .pixel-moving) .studio-wordmark-tail .pixel-i i { visibility: hidden; }
+  body:has(.hero):not(.pixel-ready, .pixel-moving) .studio-wordmark-tail .pixel-i i { visibility: hidden; }
 }
 .flying-pixel {
   position: fixed; top: 0; left: 0; z-index: 20; pointer-events: none;
