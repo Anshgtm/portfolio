@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import './sale-countdown.css';
 
-const saleEndsAt = Date.parse('2027-01-06T00:00:00+05:30');
+const saleEndsAt = Date.parse('2027-01-08T00:00:00+05:30');
 
 export function SaleCountdown({ onHome = false }: { onHome?: boolean }) {
   const [remaining, setRemaining] = useState<number | null>(null);
@@ -38,7 +38,7 @@ export function SaleCountdown({ onHome = false }: { onHome?: boolean }) {
     <section className={onHome ? 'pricing-sale home-sale' : 'pricing-sale'} aria-labelledby="pricing-sale-title">
       <div>
         <h2 id="pricing-sale-title">{onHome ? <Link href="/pricing">New Year Sale ↗</Link> : 'New Year Sale'}</h2>
-        <p>Through <time dateTime="2027-01-05">January 5</time> (IST)</p>
+        <p>Till <time dateTime="2027-01-07">Jan 7</time></p>
       </div>
       <div className="pricing-countdown" role="timer" aria-label="Time left in the New Year Sale">
         {units.map(([label, value]) => (
