@@ -119,6 +119,11 @@
 .nav { align-items: center; grid-template-columns: 1fr auto auto; }
 .menu-open .nav { color: var(--ink); }
 .nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: .3em; }
+.nav-pricing[inert] { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .nav-pricing { transition: opacity .22s ease-out .06s; }
+  .nav-pricing[inert] { transition: opacity .12s ease-out; }
+}
 .nav .menu-toggle { display: grid; place-items: center; min-width: 36px; min-height: 36px; color: inherit; }
 .nav-drawer {
   position: fixed;

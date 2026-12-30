@@ -43,7 +43,7 @@ export function Navigation({ onPricing = false }: { onPricing?: boolean }) {
         <a className="studio-logo" href={homeSection('top')} aria-label="WiseBuild home" onClick={() => setOpen(false)}>
           <span aria-hidden="true">W<span className="pixel-i">ı<i /></span>se<span className="studio-wordmark-tail">Bu<span className="pixel-i">ı<i /></span>ld</span></span>
         </a>
-        <Link href="/pricing" aria-current={onPricing ? 'page' : undefined} onClick={() => setOpen(false)}>Pricing</Link>
+        <Link className="nav-pricing" inert={open} href="/pricing" aria-current={onPricing ? 'page' : undefined}>Pricing</Link>
         <button ref={toggle} type="button" className="menu-toggle" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           {open ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
         </button>
