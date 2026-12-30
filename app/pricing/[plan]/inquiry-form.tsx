@@ -10,7 +10,7 @@ export function InquiryForm({ planName, email, whatsapp }: { planName?: string; 
     ? `I’d like to get a website built with your ${planName} plan.`
     : 'I’d like a custom quote for my project.';
   const introduction = `Hi WiseBuild, I’m ${name.trim() || '[your name]'}.`;
-  const projectDetails = details.trim() ? `\n\n${details.trim()}` : '';
+  const projectDetails = details.trim() ? `\n\nMore details:\n${details.trim()}` : '';
   const message = `${introduction} ${request}${projectDetails}`;
 
   function openDraft(event: FormEvent<HTMLFormElement>) {
@@ -19,7 +19,7 @@ export function InquiryForm({ planName, email, whatsapp }: { planName?: string; 
 
     const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
     const emailQuery = new URLSearchParams({
-      view: 'cm', fs: '1', to: email, su: planName ? `${planName} plan inquiry` : 'Custom quote request', body: message,
+      view: 'cm', to: email, su: planName ? `${planName} plan inquiry` : 'Custom quote request', body: message,
     });
     const url = submitter?.value === 'whatsapp'
       ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`

@@ -5,7 +5,7 @@ import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
-const sections = ['Work', 'Studio', 'Services', 'Contact'];
+const sections = ['Work', 'Pricing', 'Studio', 'Services', 'Contact'];
 
 export function Navigation({ onPricing = false }: { onPricing?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -56,7 +56,11 @@ export function Navigation({ onPricing = false }: { onPricing?: boolean }) {
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: reduce ? 0 : '100%', opacity: 0 }}
               transition={{ duration: reduce ? 0 : 0.24, ease: 'easeOut' }}>
-              {sections.map((section) => (
+              {sections.map((section) => section === 'Pricing' ? (
+                <Link key={section} href="/pricing" aria-current={onPricing ? 'page' : undefined} onClick={() => setOpen(false)}>
+                  {section}
+                </Link>
+              ) : (
                 <a key={section} href={homeSection(section.toLowerCase())} onClick={() => setOpen(false)}>
                   {section}
                 </a>
