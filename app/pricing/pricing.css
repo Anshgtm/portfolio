@@ -2,6 +2,15 @@
   padding: clamp(66px, 8vh, 92px) max(20px, 5vw) clamp(60px, 9vw, 130px);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .pricing { animation: pricing-enter .55s cubic-bezier(.2, .7, .2, 1) both; }
+}
+
+@keyframes pricing-enter {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .pricing-intro .section-title {
   margin: 0;
   font-size: clamp(56px, min(9vw, 15vh), 120px);
@@ -74,8 +83,10 @@
 }
 .pricing-package p { margin: 0; }
 .pricing-amount { display: grid; gap: 4px; padding-top: 12px; }
-.pricing-add-on { margin: 28px 0 0; font-size: 14px; }
 .pricing-amount strong { font-size: clamp(30px, 4vw, 52px); line-height: 1; }
+.pricing-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.pricing-price s { font-size: 16px; opacity: .72; }
+.pricing-discount { font-size: 12px; font-weight: 700; color: var(--red); }
 .pricing-package ul { list-style: none; padding: 16px 0 0; margin: 0; border-top: 1px solid; }
 .pricing-package li { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
 .pricing-package li svg { flex: none; align-self: center; }

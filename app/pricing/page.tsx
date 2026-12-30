@@ -10,29 +10,51 @@ export const metadata: Metadata = {
   ...(siteUrl && { alternates: { canonical: '/pricing' } }),
 };
 
-const sharedFeatures = ['First-year domain included', 'Mobile-friendly design', 'Basic SEO', 'Contact and WhatsApp'];
+const sharedFeatures = ['Domain included for the first year', 'Mobile-friendly design', 'Contact and WhatsApp links'];
 
 const packages = [
   {
     name: 'Starter',
     price: '₹2,999',
+    originalPrice: '₹4,000',
+    discount: '25% off',
     maintenance: '₹499',
-    description: 'A landing site for your brand.',
-    features: ['1 page', ...sharedFeatures],
+    maintenanceDays: 60,
+    description: 'Put your offer, hours, and contact details on one page.',
+    features: ['1 page', ...sharedFeatures, 'Basic SEO'],
   },
   {
     name: 'Business',
     price: '₹8,999',
+    originalPrice: '₹12,000',
+    discount: '25% off',
     maintenance: '₹999',
-    description: 'A full website with custom design.',
-    features: ['Up to 4 pages', ...sharedFeatures],
+    maintenanceDays: 90,
+    description: 'Give your services, work, and contact details their own pages.',
+    features: [
+      'Up to 4 pages',
+      ...sharedFeatures,
+      'SEO for all pages',
+      'Design matched to your brand',
+      'Space to show past work or customer reviews',
+    ],
   },
   {
     name: 'E-commerce',
     price: '₹14,999',
+    originalPrice: '₹20,000',
+    discount: '25% off',
     maintenance: '₹1,699',
-    description: 'An online store for your products.',
-    features: ['20 products', ...sharedFeatures, 'Cart and cash on delivery'],
+    maintenanceDays: 120,
+    description: 'Let customers browse your products and place orders on your site.',
+    features: [
+      'Setup for up to 20 products',
+      ...sharedFeatures,
+      'Store and product SEO',
+      'Products grouped into easy-to-browse collections',
+      'A page for each product with photos, prices, and details',
+      'Shopping cart and cash-on-delivery orders',
+    ],
   },
 ];
 
@@ -46,15 +68,20 @@ export default function PricingPage() {
           <h1 className="section-title">Pricing<span className="period" aria-hidden="true">.</span></h1>
         </header>
         <div className="pricing-grid" role="radiogroup" aria-label="Select a pricing plan">
-          {packages.map(({ name, price, maintenance, description, features }) => (
+          {packages.map(({ name, price, originalPrice, discount, maintenance, maintenanceDays, description, features }) => (
             <article className="pricing-package" key={name}>
               <input className="pricing-select" type="radio" name="pricing-plan" value={name} aria-label={`Select ${name}`} />
               <h2>{name}<Check className="pricing-selected-icon" size={22} aria-hidden="true" /></h2>
               <p>{description}</p>
               <p className="pricing-amount">
-                <span className="label">ONE-TIME BUILD COST</span>
+                <span className="label">ONE-TIME BUILD</span>
+                <span className="pricing-price">
+                  <s aria-label={`Original price ${originalPrice}`}>{originalPrice}</s>
+                  <span className="pricing-discount">{discount}</span>
+                </span>
                 <strong>{price}</strong>
-                <span>{maintenance}/month maintenance</span>
+                <span>{maintenanceDays} days of maintenance included</span>
+                <span>{maintenance}/month after that</span>
               </p>
               <ul>
                 {features.map((feature) => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}
