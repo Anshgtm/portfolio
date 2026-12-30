@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
 import { ShowcaseCarousel } from '../components/showcase-carousel';
 import { StudioTypingHeading } from '../components/studio-typing-heading';
 import { contactEmail, contactWhatsApp, projects, siteName } from '../lib/site';
@@ -69,7 +70,7 @@ export default function Home() {
           <StudioTypingHeading />
           <div className="intro-bottom reveal">
             <p>We’re a two-person web studio building storefronts, brand websites, and interactive web apps.</p>
-            <a className="round-link" href="#contact">START A PROJECT <span>↗</span></a>
+            <Link className="round-link" href="/pricing">START A PROJECT <span>↗</span></Link>
           </div>
         </section>
 

@@ -18,7 +18,7 @@ export default function PricingPage() {
     <div>
       <a className="skip" href="#pricing">Skip to pricing</a>
       <Navigation onPricing />
-      <main className="pricing" id="pricing">
+      <main className="pricing pricing-page-enter" id="pricing">
         <h1 className="sr-only">Pricing</h1>
         <SaleCountdown />
         <div className="pricing-custom">

@@ -18,7 +18,7 @@ export default async function InquiryPage({ params }: { params: Promise<{ plan: 
   return (
     <div>
       <Navigation onPricing />
-      <main className="pricing-inquiry">
+      <main className="pricing-inquiry pricing-page-enter">
         <Link className="inquiry-back" href="/pricing"><ArrowLeft size={16} aria-hidden="true" /> Back to pricing</Link>
         <header className="inquiry-intro">
           <h1>Happy New Year!</h1>

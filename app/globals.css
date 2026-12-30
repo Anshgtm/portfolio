@@ -5,6 +5,15 @@
 
 @layer theme, utilities;
 
+@media (prefers-reduced-motion: no-preference) {
+  .pricing-page-enter { animation: pricing-enter .55s cubic-bezier(.2, .7, .2, 1) both; }
+}
+
+@keyframes pricing-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* Each enhancement is scoped to the component that uses it. */
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .hero { overflow-x: clip; }
@@ -107,10 +116,26 @@
   .showcase-bottom { left: 15px; right: 74px; }
   .showcase-bottom .carousel-counter { display: none; }
 }
-.nav { align-items: center; grid-template-columns: 1fr repeat(4, auto); }
+.nav { align-items: center; grid-template-columns: 1fr auto auto; }
+.menu-open .nav { color: var(--ink); }
 .nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: .3em; }
-.menu { overflow-y: auto; }
-.menu nav a { font-size: clamp(42px, min(8vw, 13svh), 112px); }
+.nav .menu-toggle { display: grid; place-items: center; min-width: 36px; min-height: 36px; color: inherit; }
+.nav-drawer {
+  position: fixed;
+  z-index: 9;
+  inset: 0 0 0 auto;
+  width: min(320px, 76vw);
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  padding: 68px 24px 24px;
+  border-left: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+  background: var(--paper);
+  color: var(--ink);
+}
+.nav-drawer a { padding: 12px 0; font-size: clamp(18px, 2vw, 22px); font-weight: 400; }
+.nav-drawer a + a { border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.nav-drawer a:hover, .nav-drawer a:focus-visible { color: var(--red); }
 .studio-logo { display: inline-flex; align-items: center; justify-self: start; font-size: 27px; font-weight: 800; letter-spacing: -.055em; line-height: 1; white-space: nowrap; }
 .studio-wordmark-tail { font-weight: 500; }
 .pixel-i { position: relative; margin-inline: .025em; }
