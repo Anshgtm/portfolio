@@ -74,9 +74,7 @@
 }
 .pricing-package p { margin: 0; }
 .pricing-amount { display: grid; gap: 4px; padding-top: 12px; }
-.pricing-discount { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.pricing-discount del { color: #51514b; }
-.pricing-discount .label { color: #a51c1c; }
+.pricing-add-on { margin: 28px 0 0; font-size: 14px; }
 .pricing-amount strong { font-size: clamp(30px, 4vw, 52px); line-height: 1; }
 .pricing-package ul { list-style: none; padding: 16px 0 0; margin: 0; border-top: 1px solid; }
 .pricing-package li { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }

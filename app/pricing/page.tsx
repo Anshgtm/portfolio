@@ -6,32 +6,33 @@ import './pricing.css';
 
 export const metadata: Metadata = {
   title: 'Pricing | WiseBuild',
-  description: 'Pricing for WiseBuild landing pages, custom websites, and website maintenance.',
+  description: 'Build and monthly maintenance pricing for WiseBuild Starter, Business, and E-commerce websites.',
   ...(siteUrl && { alternates: { canonical: '/pricing' } }),
 };
+
+const sharedFeatures = ['First-year domain included', 'Mobile-friendly design', 'Basic SEO', 'Contact and WhatsApp'];
 
 const packages = [
   {
     name: 'Starter',
-    price: '₹2,699',
-    originalPrice: '₹2,999',
-    discount: '10% OFF',
+    price: '₹2,999',
+    maintenance: '₹499',
     description: 'A landing site for your brand.',
-    features: ['1–2 pages', 'Responsive UI', 'SEO', '2 months of free maintenance'],
+    features: ['1 page', ...sharedFeatures],
   },
   {
-    name: 'Most Value',
-    price: '₹5,399',
-    originalPrice: '₹6,000',
-    discount: '10% OFF',
+    name: 'Business',
+    price: '₹8,999',
+    maintenance: '₹999',
     description: 'A full website with custom design.',
-    features: ['5–10 pages', 'Responsive and custom UI', 'SEO', 'SRM', '1 year of free maintenance'],
+    features: ['Up to 4 pages', ...sharedFeatures],
   },
   {
-    name: 'Maintenance',
-    price: '₹399',
-    description: 'Keep your existing website up to date.',
-    features: ['Website maintenance'],
+    name: 'E-commerce',
+    price: '₹14,999',
+    maintenance: '₹1,699',
+    description: 'An online store for your products.',
+    features: ['20 products', ...sharedFeatures, 'Cart and cash on delivery'],
   },
 ];
 
@@ -45,19 +46,15 @@ export default function PricingPage() {
           <h1 className="section-title">Pricing<span className="period" aria-hidden="true">.</span></h1>
         </header>
         <div className="pricing-grid" role="radiogroup" aria-label="Select a pricing plan">
-          {packages.map(({ name, price, originalPrice, discount, description, features }) => (
+          {packages.map(({ name, price, maintenance, description, features }) => (
             <article className="pricing-package" key={name}>
               <input className="pricing-select" type="radio" name="pricing-plan" value={name} aria-label={`Select ${name}`} />
               <h2>{name}<Check className="pricing-selected-icon" size={22} aria-hidden="true" /></h2>
               <p>{description}</p>
               <p className="pricing-amount">
-                {originalPrice && (
-                  <span className="pricing-discount">
-                    <del aria-label={`Before discount ${originalPrice}`}>{originalPrice}</del>
-                    {discount && <span className="label">{discount}</span>}
-                  </span>
-                )}
+                <span className="label">ONE-TIME BUILD COST</span>
                 <strong>{price}</strong>
+                <span>{maintenance}/month maintenance</span>
               </p>
               <ul>
                 {features.map((feature) => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}
@@ -68,6 +65,7 @@ export default function PricingPage() {
             </article>
           ))}
         </div>
+        <p className="pricing-add-on">Custom online payment integration is available for an additional ₹19,999.</p>
       </main>
     </>
   );
