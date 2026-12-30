@@ -92,7 +92,15 @@ export default function PricingPage() {
             </article>
           ))}
         </div>
-        <p className="pricing-add-on">Custom online payment integration is available for an additional ₹19,999.</p>
+        <section className="pricing-custom" aria-labelledby="pricing-custom-title">
+          <div>
+            <h2 id="pricing-custom-title">Custom projects</h2>
+            <p>Need a bigger store, a booking system, or a web app? Tell us what you need and we’ll put together a quote.</p>
+          </div>
+          <a className="pricing-cta" href="/#contact">
+            GET A CUSTOM QUOTE <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </section>
       </main>
     </>
   );
