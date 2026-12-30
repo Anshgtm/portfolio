@@ -1,0 +1,50 @@
+const sharedFeatures = ['Domain included for the first year', 'Mobile-friendly design', 'Contact and WhatsApp links'];
+
+export const packages = [
+  {
+    id: 'starter',
+    name: 'Starter',
+    price: '₹2,999',
+    originalPrice: '₹4,000',
+    discount: '25% off',
+    maintenance: '₹499',
+    maintenanceDays: 60,
+    description: 'Put your offer, hours, and contact details on one page.',
+    features: ['1 page', ...sharedFeatures, 'Basic SEO'],
+  },
+  {
+    id: 'business',
+    name: 'Business',
+    price: '₹8,999',
+    originalPrice: '₹12,000',
+    discount: '25% off',
+    maintenance: '₹999',
+    maintenanceDays: 90,
+    description: 'Give your services, work, and contact details their own pages.',
+    features: [
+      'Up to 4 pages',
+      ...sharedFeatures,
+      'SEO for all pages',
+      'Design matched to your brand',
+      'Space to show past work or customer reviews',
+    ],
+  },
+  {
+    id: 'e-commerce',
+    name: 'E-commerce',
+    price: '₹14,999',
+    originalPrice: '₹20,000',
+    discount: '25% off',
+    maintenance: '₹1,699',
+    maintenanceDays: 120,
+    description: 'Let customers browse your products and place orders on your site.',
+    features: [
+      'Setup for up to 20 products',
+      ...sharedFeatures,
+      'Store and product SEO',
+      'Products grouped into easy-to-browse collections',
+      'A page for each product with photos, prices, and details',
+      'Shopping cart and cash-on-delivery orders',
+    ],
+  },
+];

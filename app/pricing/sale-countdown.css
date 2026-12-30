@@ -1,0 +1,83 @@
+.pricing-sale {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 12px;
+  padding: 16px clamp(16px, 2.5vw, 30px);
+  border-radius: 16px;
+  background: var(--red);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pricing-sale::before,
+  .pricing-sale::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -88px 0 0;
+    pointer-events: none;
+    animation: pricing-snowfall 9s linear infinite;
+  }
+
+  .pricing-sale::before {
+    opacity: .46;
+    background-image:
+      radial-gradient(circle at 18px 14px, var(--paper) 1px, transparent 2px),
+      radial-gradient(circle at 33px 57px, var(--paper) 1.25px, transparent 2.25px),
+      radial-gradient(circle at 58px 28px, var(--paper) .75px, transparent 1.75px),
+      radial-gradient(circle at 76px 60px, var(--paper) 1px, transparent 2px),
+      radial-gradient(circle at 94px 82px, var(--paper) 1px, transparent 2px),
+      radial-gradient(circle at 112px 20px, var(--paper) 1px, transparent 2px),
+      radial-gradient(circle at 129px 67px, var(--paper) .75px, transparent 1.75px),
+      radial-gradient(circle at 148px 34px, var(--paper) 1.5px, transparent 2.5px),
+      radial-gradient(circle at 173px 73px, var(--paper) 1px, transparent 2px);
+    background-size: 190px 88px;
+  }
+
+  .pricing-sale::after {
+    opacity: .58;
+    background-image:
+      radial-gradient(circle at 12px 39px, #fff 1.5px, transparent 2.5px),
+      radial-gradient(circle at 45px 78px, #fff 1.75px, transparent 2.75px),
+      radial-gradient(circle at 68px 12px, #fff 1.5px, transparent 2.5px),
+      radial-gradient(circle at 101px 54px, #fff 1.25px, transparent 2.25px),
+      radial-gradient(circle at 132px 25px, #fff 1.75px, transparent 2.75px);
+    background-size: 152px 88px;
+    animation-duration: 6s;
+    animation-delay: -2s;
+  }
+}
+
+@keyframes pricing-snowfall {
+  to { transform: translateY(88px); }
+}
+
+.pricing-sale h2 { margin: 0; color: #fff; font-size: 21px; }
+.pricing-sale p, .pricing-sale time { margin: 0; color: #fff2ed; font-size: 13px; }
+.pricing-countdown { display: flex; gap: 12px; color: #fff2ed; font-size: 13px; }
+.pricing-countdown strong { color: #fff; font-size: 18px; font-variant-numeric: tabular-nums; }
+
+.home-sale {
+  position: absolute;
+  top: 62px;
+  inset-inline: max(20px, 5vw);
+  z-index: 1;
+  justify-content: center;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 7px 12px;
+  border-radius: 8px;
+}
+
+.home-sale > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 8px; }
+.home-sale h2 { font-size: 15px; }
+.home-sale .pricing-countdown { gap: 8px; }
+.home-sale .pricing-countdown strong { font-size: 15px; }
+.home-sale h2 a:hover { text-decoration: underline; }
+.hero:has(> .home-sale) { padding-top: 128px; }

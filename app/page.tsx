@@ -1,12 +1,12 @@
 import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react';
 import { ShowcaseCarousel } from '../components/showcase-carousel';
 import { StudioTypingHeading } from '../components/studio-typing-heading';
-import { ParticleTitle } from '../components/ui/particle-title';
-import { contactEmail, projects, siteName } from '../lib/site';
+import { contactEmail, contactWhatsApp, projects, siteName } from '../lib/site';
 import { ContactForm } from './contact-form';
 import { CopyEmail } from './copy-email';
 import { Navigation } from './navigation';
 import { PortfolioMotion } from './portfolio-motion';
+import { SaleCountdown } from './pricing/sale-countdown';
 import { ProjectImage } from './project-image';
 
 const services = [
@@ -25,8 +25,13 @@ export default function Home() {
       <PortfolioMotion />
       <main id="top">
         <section className="hero">
+          <SaleCountdown onHome />
           <div className="hero-side left">A two-person<br />web studio</div>
-          <ParticleTitle variant="hero" lines={['WE BUILD', 'FOR THE', 'WEB.']} />
+          <h1 className="hero-headline">
+            <span>We build</span>
+            <span>for the</span>
+            <span>web<span className="period" aria-hidden="true" /></span>
+          </h1>
           <div className="hero-side right">Storefronts, brand websites<br />and interactive web apps<br />made to move people.</div>
           <div className="hero-previews" aria-label="Featured projects">
             {projects.map((project) => (
@@ -113,7 +118,7 @@ export default function Home() {
                   <CopyEmail email={contactEmail} />
                 </div>
                 <div className="contact-channel">
-                  <a href="https://wa.me/918950839323" {...liveSite}>
+                  <a href={`https://wa.me/${contactWhatsApp}`} {...liveSite}>
                     <strong>WhatsApp <ArrowUpRight size={16} aria-hidden="true" /></strong>
                     <span>+91 89508 39323</span>
                   </a>

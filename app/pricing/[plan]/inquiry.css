@@ -1,0 +1,45 @@
+.pricing-inquiry {
+  max-width: 780px;
+  margin-inline: auto;
+  padding: clamp(72px, 10vh, 108px) 20px 60px;
+}
+
+.inquiry-back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; font-weight: 700; }
+.inquiry-back:hover { text-decoration: underline; }
+
+.inquiry-intro {
+  padding: clamp(20px, 5vw, 44px);
+  border-radius: 16px;
+  background: var(--red);
+  color: #fff;
+}
+
+.inquiry-intro h1 { margin: 0; font: clamp(40px, 8vw, 76px)/1.05 var(--font-anton), Impact, sans-serif; text-transform: uppercase; }
+.inquiry-intro p { margin: 8px 0 0; font-weight: 700; }
+.inquiry-form { display: grid; gap: 10px; margin-top: 24px; }
+.inquiry-form label { font-weight: 700; }
+.inquiry-form :is(input, textarea) {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  font: inherit;
+  padding: 12px;
+}
+.inquiry-form textarea { resize: vertical; }
+.inquiry-message { margin: 8px 0; padding: 16px; border-left: 2px solid var(--red); white-space: pre-wrap; overflow-wrap: anywhere; }
+.inquiry-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.inquiry-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.inquiry-actions button:hover { background: var(--ink); color: var(--paper); }

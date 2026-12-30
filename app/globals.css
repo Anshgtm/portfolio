@@ -8,6 +8,7 @@
 /* Each enhancement is scoped to the component that uses it. */
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .hero { overflow-x: clip; }
+.hero h1.hero-headline > span { animation: none; }
 
 /* Offset-linked Motion carousel in the showcase section */
 .showcase { background: #d5dbbd; position: relative; }
@@ -122,8 +123,6 @@
   display: inline-block; width: .19em; height: .19em; margin-left: .025em;
   vertical-align: baseline; overflow: hidden; text-indent: 100%; background: var(--red);
 }
-.hero-particle-period { position: absolute; margin: 0; pointer-events: none; }
-.hero-particle-period:not([style]) { visibility: hidden; }
 .contact .period { background: #f1f1ec; }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   body:not(.pixel-ready) .hero .period,
