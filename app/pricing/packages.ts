@@ -1,29 +1,32 @@
-const sharedFeatures = ['Domain included for the first year', 'Mobile-friendly design', 'Contact and WhatsApp links'];
+function includedFeatures(maintenanceDays: number) {
+  return [
+    'Domain included for the first year',
+    `${maintenanceDays} days of free maintenance`,
+    'Mobile-friendly design',
+    'Contact and WhatsApp links',
+  ];
+}
 
 export const packages = [
   {
     id: 'starter',
     name: 'Starter',
-    price: '₹2,999',
-    originalPrice: '₹4,000',
-    discount: '25% off',
-    maintenance: '₹499',
-    maintenanceDays: 60,
+    price: 2999,
+    originalPrice: 4000,
+    maintenance: 499,
     description: 'Put your offer, hours, and contact details on one page.',
-    features: ['1 page', ...sharedFeatures, 'Basic SEO'],
+    features: ['1 page', ...includedFeatures(60), 'Basic SEO'],
   },
   {
     id: 'business',
     name: 'Business',
-    price: '₹8,999',
-    originalPrice: '₹12,000',
-    discount: '25% off',
-    maintenance: '₹999',
-    maintenanceDays: 90,
+    price: 8999,
+    originalPrice: 12000,
+    maintenance: 999,
     description: 'Give your services, work, and contact details their own pages.',
     features: [
       'Up to 4 pages',
-      ...sharedFeatures,
+      ...includedFeatures(90),
       'SEO for all pages',
       'Design matched to your brand',
       'Space to show past work or customer reviews',
@@ -32,15 +35,13 @@ export const packages = [
   {
     id: 'e-commerce',
     name: 'E-commerce',
-    price: '₹14,999',
-    originalPrice: '₹20,000',
-    discount: '25% off',
-    maintenance: '₹1,699',
-    maintenanceDays: 120,
+    price: 14999,
+    originalPrice: 20000,
+    maintenance: 1699,
     description: 'Let customers browse your products and place orders on your site.',
     features: [
       'Setup for up to 20 products',
-      ...sharedFeatures,
+      ...includedFeatures(120),
       'Store and product SEO',
       'Products grouped into easy-to-browse collections',
       'A page for each product with photos, prices, and details',

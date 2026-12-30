@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { contactEmail, contactWhatsApp } from '../../../lib/site';
 import { Navigation } from '../../navigation';
+import { InquiryAmount } from '../currency';
 import { packages } from '../packages';
 import { InquiryForm } from './inquiry-form';
 import './inquiry.css';
@@ -22,7 +23,7 @@ export default async function InquiryPage({ params }: { params: Promise<{ plan: 
         <Link className="inquiry-back" href="/pricing"><ArrowLeft size={16} aria-hidden="true" /> Back to pricing</Link>
         <header className="inquiry-intro">
           <h1>Happy New Year!</h1>
-          <p>{selected ? `${selected.name} plan · ${selected.price} one-time build` : 'Request a custom quote'}</p>
+          <p>{selected ? <>{selected.name} plan · <InquiryAmount amountInRupees={selected.price} /></> : 'Request a custom quote'}</p>
         </header>
         <InquiryForm key={plan} planName={selected?.name} email={contactEmail} whatsapp={contactWhatsApp} />
       </main>

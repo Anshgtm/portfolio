@@ -135,9 +135,9 @@ export default function Home() {
             </div>
           </div>
           <footer className="footer">
-            <span>{siteName} © 2026</span>
-            <span><strong>Ansh</strong><br />Web Developer · Frontend &amp; Motion</span>
             <span><strong>Hardik</strong><br />Web Developer · Backend &amp; Integrations</span>
+            <span><strong>Ansh</strong><br />Web Developer · Frontend &amp; Motion</span>
+            <span>{siteName} © 2026</span>
           </footer>
         </section>
       </main>

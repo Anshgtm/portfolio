@@ -3,6 +3,7 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import Link from 'next/link';
 import { siteUrl } from '../../lib/site';
 import { Navigation } from '../navigation';
+import { CurrencyStatus, PlanAmount } from './currency';
 import { packages } from './packages';
 import { SaleCountdown } from './sale-countdown';
 import './pricing.css';
@@ -27,21 +28,13 @@ export default function PricingPage() {
             GET A CUSTOM QUOTE <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
+        <CurrencyStatus />
         <div className="pricing-grid">
-          {packages.map(({ id, name, price, originalPrice, discount, maintenance, maintenanceDays, description, features }) => (
+          {packages.map(({ id, name, price, originalPrice, maintenance, description, features }) => (
             <article className="pricing-package" key={id}>
               <h2>{name}</h2>
               <p>{description}</p>
-              <p className="pricing-amount">
-                <span className="label">ONE-TIME BUILD</span>
-                <span className="pricing-price">
-                  <s aria-label={`Original price ${originalPrice}`}>{originalPrice}</s>
-                  <span className="pricing-discount">{discount}</span>
-                </span>
-                <strong>{price}</strong>
-                <span>{maintenanceDays} days of maintenance included</span>
-                <span>{maintenance}/month after that</span>
-              </p>
+              <PlanAmount price={price} originalPrice={originalPrice} maintenance={maintenance} />
               <ul>
                 {features.map((feature) => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}
               </ul>
