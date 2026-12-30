@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { siteUrl } from '../../lib/site';
 import { Navigation } from '../navigation';
+import { SaleCountdown } from './sale-countdown';
 import './pricing.css';
 
 export const metadata: Metadata = {
@@ -64,9 +65,14 @@ export default function PricingPage() {
       <a className="skip" href="#pricing">Skip to pricing</a>
       <Navigation onPricing />
       <main className="pricing" id="pricing">
-        <header className="pricing-intro">
-          <h1 className="section-title">Pricing<span className="period" aria-hidden="true">.</span></h1>
-        </header>
+        <h1 className="sr-only">Pricing</h1>
+        <SaleCountdown />
+        <div className="pricing-custom">
+          <p>Need a bigger store, a booking system, or a web app?</p>
+          <a className="pricing-cta" href="/#contact">
+            GET A CUSTOM QUOTE <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
         <div className="pricing-grid" role="radiogroup" aria-label="Select a pricing plan">
           {packages.map(({ name, price, originalPrice, discount, maintenance, maintenanceDays, description, features }) => (
             <article className="pricing-package" key={name}>
@@ -92,15 +98,6 @@ export default function PricingPage() {
             </article>
           ))}
         </div>
-        <section className="pricing-custom" aria-labelledby="pricing-custom-title">
-          <div>
-            <h2 id="pricing-custom-title">Custom projects</h2>
-            <p>Need a bigger store, a booking system, or a web app? Tell us what you need and we’ll put together a quote.</p>
-          </div>
-          <a className="pricing-cta" href="/#contact">
-            GET A CUSTOM QUOTE <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        </section>
       </main>
     </>
   );
