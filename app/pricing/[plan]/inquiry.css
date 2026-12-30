@@ -1,5 +1,5 @@
 .pricing-inquiry {
-  max-width: 780px;
+  max-width: 900px;
   margin-inline: auto;
   padding: clamp(72px, 10vh, 108px) 20px 60px;
 }
@@ -18,7 +18,7 @@
 .inquiry-intro p { margin: 8px 0 0; font-weight: 700; }
 .inquiry-form { display: grid; gap: 10px; margin-top: 24px; }
 .inquiry-form label { font-weight: 700; }
-.inquiry-form :is(input, textarea) {
+.inquiry-form :is(input:not([type='checkbox']), textarea) {
   background: #fff;
   color: var(--ink);
   border: 1px solid var(--ink);
@@ -27,7 +27,10 @@
   padding: 12px;
 }
 .inquiry-form textarea { resize: vertical; }
-.inquiry-message { margin: 8px 0; padding: 16px; border-left: 2px solid var(--red); white-space: pre-wrap; overflow-wrap: anywhere; }
+.inquiry-message { margin: 8px 0; padding: 16px; border-left: 2px solid var(--red); font-size: 18px; line-height: 2; }
+.inquiry-form .inquiry-message input { width: min(10rem, 100%); padding: 5px 8px; line-height: 1.4; }
+.inquiry-customization { display: flex; align-items: center; gap: 8px; width: fit-content; cursor: pointer; }
+.inquiry-customization input { width: 16px; height: 16px; margin: 0; accent-color: var(--red); }
 .inquiry-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .inquiry-actions button {
   display: inline-flex;
