@@ -47,7 +47,7 @@ function animatePixel() {
     if (done) return;
     const a = center(first);
     const b = center(second);
-    const c = center(stop);
+    const c = center(document.querySelector<HTMLElement>('.hero .period:not(.hero-particle-period), .hero-particle-period[style]') ?? stop);
 
     document.body.append(pixel);
     gsap.set(pixel, { xPercent: -50, yPercent: -50, x: a.x, y: a.y, scale: 1 });
