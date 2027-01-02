@@ -1,74 +1,50 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight, Check } from 'lucide-react';
+import Link from 'next/link';
 import { siteUrl } from '../../lib/site';
 import { Navigation } from '../navigation';
+import { CurrencyStatus, PlanAmount } from './currency';
+import { packages } from './packages';
+import { SaleCountdown } from './sale-countdown';
 import './pricing.css';
 
 export const metadata: Metadata = {
   title: 'Pricing | WiseBuild',
-  description: 'Pricing for WiseBuild landing pages, custom websites, and website maintenance.',
+  description: 'Build and monthly maintenance pricing for WiseBuild Starter, Business, and E-commerce websites.',
   ...(siteUrl && { alternates: { canonical: '/pricing' } }),
 };
 
-const packages = [
-  {
-    name: 'Starter',
-    price: '₹2,699',
-    originalPrice: '₹2,999',
-    discount: '10% OFF',
-    description: 'A landing site for your brand.',
-    features: ['1–2 pages', 'Responsive UI', 'SEO', '2 months of free maintenance'],
-  },
-  {
-    name: 'Most Value',
-    price: '₹5,399',
-    originalPrice: '₹6,000',
-    discount: '10% OFF',
-    description: 'A full website with custom design.',
-    features: ['5–10 pages', 'Responsive and custom UI', 'SEO', 'SRM', '1 year of free maintenance'],
-  },
-  {
-    name: 'Maintenance',
-    price: '₹399',
-    description: 'Keep your existing website up to date.',
-    features: ['Website maintenance'],
-  },
-];
-
 export default function PricingPage() {
   return (
-    <>
+    <div>
       <a className="skip" href="#pricing">Skip to pricing</a>
       <Navigation onPricing />
-      <main className="pricing" id="pricing">
-        <header className="pricing-intro">
-          <h1 className="section-title">Pricing<span className="period" aria-hidden="true">.</span></h1>
-        </header>
-        <div className="pricing-grid" role="radiogroup" aria-label="Select a pricing plan">
-          {packages.map(({ name, price, originalPrice, discount, description, features }) => (
-            <article className="pricing-package" key={name}>
-              <input className="pricing-select" type="radio" name="pricing-plan" value={name} aria-label={`Select ${name}`} />
-              <h2>{name}<Check className="pricing-selected-icon" size={22} aria-hidden="true" /></h2>
+      <main className="pricing pricing-page-enter" id="pricing">
+        <h1 className="sr-only">Pricing</h1>
+        <SaleCountdown />
+        <div className="pricing-custom">
+          <p>Need a bigger store, a booking system, or a web app?</p>
+          <Link className="pricing-cta" href="/pricing/custom">
+            GET A CUSTOM QUOTE <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+        <CurrencyStatus />
+        <div className="pricing-grid">
+          {packages.map(({ id, name, price, originalPrice, maintenance, description, features }) => (
+            <article className="pricing-package" key={id}>
+              <h2>{name}</h2>
               <p>{description}</p>
-              <p className="pricing-amount">
-                {originalPrice && (
-                  <span className="pricing-discount">
-                    <del aria-label={`Before discount ${originalPrice}`}>{originalPrice}</del>
-                    {discount && <span className="label">{discount}</span>}
-                  </span>
-                )}
-                <strong>{price}</strong>
-              </p>
+              <PlanAmount price={price} originalPrice={originalPrice} maintenance={maintenance} />
               <ul>
                 {features.map((feature) => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}
               </ul>
-              <a className="pricing-cta" href="/#contact" aria-label={`Get started with ${name.toLowerCase()}`}>
+              <Link className="pricing-cta" href={`/pricing/${id}`} aria-label={`Get started with ${name}`}>
                 GET STARTED <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              </Link>
             </article>
           ))}
         </div>
       </main>
-    </>
+    </div>
   );
 }

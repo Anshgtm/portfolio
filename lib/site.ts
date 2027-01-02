@@ -1,5 +1,6 @@
 export const siteName = 'WiseBuild';
 export const contactEmail = 'wisebuild.dev@gmail.com';
+export const contactWhatsApp = '918950839323';
 export const siteDescription = 'A two-person web studio building distinctive storefronts, brand websites and interactive web apps.';
 export const siteUrl = process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined;
 

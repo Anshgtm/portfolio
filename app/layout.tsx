@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   const analyticsId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
-    <html lang="en" className={`${anton.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${anton.variable} ${dmSans.variable}`} data-scroll-behavior="smooth">
       <body>{children}</body>
       {analyticsId && <GoogleAnalytics gaId={analyticsId} />}
     </html>

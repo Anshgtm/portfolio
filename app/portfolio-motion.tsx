@@ -48,9 +48,6 @@ function animatePixel() {
     const a = center(first);
     const b = center(second);
     const c = center(stop);
-    // The last line may still be rising. Aim at its resting baseline.
-    const transform = getComputedStyle(stop.parentElement!).transform;
-    if (transform !== 'none') c.y -= new DOMMatrix(transform).m42;
 
     document.body.append(pixel);
     gsap.set(pixel, { xPercent: -50, yPercent: -50, x: a.x, y: a.y, scale: 1 });
