@@ -481,6 +481,7 @@ export function ParticleTitle({
   const resolvedLines = lines?.length ? lines : [text];
   const linesKey = resolvedLines.join("\n");
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const cv = canvasRef.current;
@@ -499,6 +500,7 @@ export function ParticleTitle({
         pal,
         heroMode,
       });
+      setReady(true);
       sync();
     };
 
@@ -539,7 +541,7 @@ export function ParticleTitle({
       <div className={`relative isolate flex w-full items-center justify-center ${className}`}>
         <div className="relative flex w-full items-center justify-center">
           <h1
-            className={reduce ? undefined : "text-transparent select-none pointer-events-none"}
+            className={!reduce && ready ? "hero-headline text-transparent select-none pointer-events-none" : "hero-headline"}
             aria-label={resolvedLines.join(" ")}
           >
             {resolvedLines.map((line, i) => {
@@ -550,7 +552,7 @@ export function ParticleTitle({
                   {hasPeriod ? (
                     <>
                       {line.slice(0, -1)}
-                      {reduce && <span className="period">.</span>}
+                      {(reduce || !ready) && <span className="period">.</span>}
                     </>
                   ) : (
                     line

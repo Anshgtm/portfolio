@@ -44,3 +44,17 @@
   cursor: pointer;
 }
 .inquiry-actions button:hover { background: var(--ink); color: var(--paper); }
+.inquiry-payment { margin-top: 24px; }
+.inquiry-payment :is(a, button) {
+  display: inline-flex;
+  padding: 14px 22px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 700;
+}
+.inquiry-payment a:hover { background: var(--red); border-color: var(--red); }
+.inquiry-payment button:disabled { opacity: .55; cursor: not-allowed; }
+.inquiry-payment p { font-size: 14px; margin: 8px 0 0; }

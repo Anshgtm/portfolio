@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { ShowcaseCarousel } from '../components/showcase-carousel';
 import { StudioTypingHeading } from '../components/studio-typing-heading';
+import { ParticleTitle } from '../components/ui/particle-title';
 import { contactEmail, contactWhatsApp, projects, siteName } from '../lib/site';
 import { ContactForm } from './contact-form';
 import { CopyEmail } from './copy-email';
@@ -28,11 +29,7 @@ export default function Home() {
         <section className="hero">
           <SaleCountdown onHome />
           <div className="hero-side left">A two-person<br />web studio</div>
-          <h1 className="hero-headline">
-            <span>We build</span>
-            <span>for the</span>
-            <span>web<span className="period" aria-hidden="true" /></span>
-          </h1>
+          <ParticleTitle variant="hero" lines={['WE BUILD', 'FOR THE', 'WEB.']} />
           <div className="hero-side right">Storefronts, brand websites<br />and interactive web apps<br />made to move people.</div>
           <div className="hero-previews" aria-label="Featured projects">
             {projects.map((project) => (

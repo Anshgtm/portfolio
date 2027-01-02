@@ -18,6 +18,8 @@
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .hero { overflow-x: clip; }
 .hero h1.hero-headline > span { animation: none; }
+.hero-particle-period { position: absolute; margin: 0; pointer-events: none; }
+.hero-particle-period:not([style]) { visibility: hidden; }
 
 /* Offset-linked Motion carousel in the showcase section */
 .showcase { background: #d5dbbd; position: relative; }

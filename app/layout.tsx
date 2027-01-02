@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
   return (
     <html lang="en" className={`${anton.variable} ${dmSans.variable}`} data-scroll-behavior="smooth">
-      <body>{children}</body>
+      <body suppressHydrationWarning>{children}</body>
       {analyticsId && <GoogleAnalytics gaId={analyticsId} />}
     </html>
   );
